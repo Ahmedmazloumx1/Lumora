@@ -140,6 +140,15 @@ try {
   await guest.post('/logout', {});
   await guest.page('/login');
   check((await guest.post('/login', { email: 'customer@example.test', password })).location === '/', 'Password with special characters authenticates');
+  const throttleSessionA = new Client();
+  for (let attempt = 0; attempt < 5; attempt++) {
+    await throttleSessionA.page('/login');
+    check((await throttleSessionA.post('/login', { email: 'customer@example.test', password: 'wrong-password' })).location === '/login', `Failed login attempt ${attempt + 1} stays on login page`);
+  }
+  const throttleSessionB = new Client();
+  await throttleSessionB.page('/login');
+  check((await throttleSessionB.post('/login', { email: 'customer@example.test', password })).location === '/login', 'Fresh session cannot bypass five-attempt login throttle');
+  check((await throttleSessionB.page('/login')).includes('Too many login failures. Please try again in 5 minutes.'), 'Lockout message renders on fresh session');
   const admin = new Client();
   await admin.page('/login');
   check((await admin.post('/login', { email: 'admin@example.test', password: adminPassword })).location === '/', 'Administrator login succeeds');

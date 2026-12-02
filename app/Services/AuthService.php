@@ -3,30 +3,35 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Core\Database;
 use App\Repositories\UserRepository;
-use App\Core\Session;
+use PDO;
 
 class AuthService {
     private UserRepository $userRepo;
+    private PDO $db;
     private const MAX_LOGIN_ATTEMPTS = 5;
     private const LOCK_TIME_SECONDS = 300; // 5 minute cooldown lock
 
     public function __construct() {
         $this->userRepo = new UserRepository();
+        $this->db = Database::getConnection();
     }
 
     /**
      * Validate credentials and login user with brute force checks [1.1.1]
      */
     public function authenticate(string $email, string $password): array {
-        if ($this->isLockedOut($email)) {
+        $normalizedEmail = $this->normalizeEmail($email);
+
+        if ($this->isLockedOut($normalizedEmail)) {
             return ['success' => false, 'error' => 'Too many login failures. Please try again in 5 minutes.'];
         }
 
-        $user = $this->userRepo->findByEmail($email);
+        $user = $this->userRepo->findByEmail($normalizedEmail);
 
         if (!$user || !password_verify($password, $user['password'])) {
-            $this->incrementAttempts($email);
+            $this->incrementAttempts($normalizedEmail);
             return ['success' => false, 'error' => 'Incorrect email address or password.'];
         }
 
@@ -35,7 +40,7 @@ class AuthService {
         }
 
         // Authentication Successful: Reset login attempts
-        $this->resetAttempts($email);
+        $this->resetAttempts($normalizedEmail);
 
         return ['success' => true, 'user' => $user];
     }
@@ -50,7 +55,7 @@ class AuthService {
             || !preg_match('/^01[0125][0-9]{8}$/', $data['contact'] ?? '')) {
             return ['success' => false, 'error' => 'Enter a name, valid email, Egyptian mobile number, and password of at least 8 characters.'];
         }
-        if ($this->userRepo->findByEmail($data['email'])) {
+        if ($this->userRepo->findByEmail($this->normalizeEmail($data['email']))) {
             return ['success' => false, 'error' => 'This email is already registered in our database.'];
         }
 
@@ -71,31 +76,55 @@ class AuthService {
         ];
     }
 
+    private function normalizeEmail(string $email): string {
+        return strtolower(trim($email));
+    }
+
     private function isLockedOut(string $email): bool {
-        $attempts = Session::get("login_attempts_{$email}") ?? 0;
-        $lockTime = Session::get("login_lock_{$email}") ?? 0;
+        $stmt = $this->db->prepare('SELECT attempts, locked_until FROM login_attempts WHERE email = :email LIMIT 1');
+        $stmt->execute(['email' => $email]);
+        $record = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$record) {
+            return false;
+        }
+
+        $attempts = (int)$record['attempts'];
+        $lockedUntil = $record['locked_until'] !== null ? (int)$record['locked_until'] : 0;
 
         if ($attempts >= self::MAX_LOGIN_ATTEMPTS) {
-            if (time() < $lockTime) {
+            if (time() < $lockedUntil) {
                 return true;
             }
             // Cooldown lock expired: Reset attempts
             $this->resetAttempts($email);
         }
+
         return false;
     }
 
     private function incrementAttempts(string $email): void {
-        $attempts = (Session::get("login_attempts_{$email}") ?? 0) + 1;
-        Session::set("login_attempts_{$email}", $attempts);
+        $stmt = $this->db->prepare('SELECT attempts FROM login_attempts WHERE email = :email LIMIT 1');
+        $stmt->execute(['email' => $email]);
+        $current = $stmt->fetchColumn();
+        $attempts = ($current !== false ? (int)$current : 0) + 1;
+        $lockedUntil = $attempts >= self::MAX_LOGIN_ATTEMPTS ? time() + self::LOCK_TIME_SECONDS : null;
 
-        if ($attempts >= self::MAX_LOGIN_ATTEMPTS) {
-            Session::set("login_lock_{$email}", time() + self::LOCK_TIME_SECONDS);
-        }
+        $upsert = $this->db->prepare(
+            'INSERT INTO login_attempts (email, attempts, locked_until) VALUES (:email, :attempts, :locked_until)
+             ON DUPLICATE KEY UPDATE attempts = :attempts_upd, locked_until = :locked_until_upd'
+        );
+        $upsert->execute([
+            'email' => $email,
+            'attempts' => $attempts,
+            'locked_until' => $lockedUntil,
+            'attempts_upd' => $attempts,
+            'locked_until_upd' => $lockedUntil,
+        ]);
     }
 
     private function resetAttempts(string $email): void {
-        Session::remove("login_attempts_{$email}");
-        Session::remove("login_lock_{$email}");
+        $stmt = $this->db->prepare('DELETE FROM login_attempts WHERE email = :email');
+        $stmt->execute(['email' => $email]);
     }
 }
