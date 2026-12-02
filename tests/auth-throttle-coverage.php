@@ -7,7 +7,7 @@ if (PHP_SAPI !== 'cli') {
 }
 
 $root = dirname(__DIR__);
-$dbName = 'lumora_test_' . bin2hex(random_bytes(6));
+$dbName = 'lumora_test_coverage';
 putenv("DB_NAME={$dbName}");
 $_ENV['DB_NAME'] = $dbName;
 $_SERVER['DB_NAME'] = $dbName;
@@ -21,8 +21,8 @@ $pdo = new PDO(
     $dbConfig['password'],
     [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
 );
-$pdo->exec("CREATE DATABASE IF NOT EXISTS `{$dbName}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
-$pdo->exec("USE `{$dbName}`");
+$pdo->exec('CREATE DATABASE IF NOT EXISTS `lumora_test_coverage` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci');
+$pdo->exec('USE `lumora_test_coverage`');
 $pdo->exec((string)file_get_contents($root . '/database/schema.sql'));
 
 $targetFile = realpath($root . '/app/Services/AuthService.php');
@@ -32,7 +32,8 @@ try {
 
     $auth = new \App\Services\AuthService();
     $email = 'throttle-cov@example.test';
-    $password = 'StrongPass123!';
+    $password = bin2hex(random_bytes(12));
+    $wrongPassword = bin2hex(random_bytes(12));
 
     $reg = $auth->register([
         'name' => 'Coverage User',
@@ -45,7 +46,7 @@ try {
     }
 
     for ($i = 0; $i < 5; $i++) {
-        $fail = $auth->authenticate($email, 'wrong-password');
+        $fail = $auth->authenticate($email, $wrongPassword);
         if ($fail['success']) {
             throw new RuntimeException('Expected wrong password to fail.');
         }
@@ -79,5 +80,5 @@ try {
     $xml .= "  </file>\n</coverage>\n";
     file_put_contents($root . '/coverage.xml', $xml);
 } finally {
-    $pdo->exec("DROP DATABASE IF EXISTS `{$dbName}`");
+    $pdo->exec('DROP DATABASE IF EXISTS `lumora_test_coverage`');
 }
