@@ -8,7 +8,8 @@ use App\Core\Session;
 
 class CartService {
     private CartRepository $cartRepo;
-private const MAX_CART_ITEM_QUANTITY = 999;
+    private const MAX_CART_ITEM_QUANTITY = 999;
+
     public function __construct() {
         $this->cartRepo = new CartRepository();
     }
@@ -49,7 +50,6 @@ private const MAX_CART_ITEM_QUANTITY = 999;
         }
     }
 
-   ]
     /**
      * Synchronize guest session cart to user account on login [1.1.1]
      */
