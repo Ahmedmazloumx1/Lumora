@@ -8,7 +8,7 @@ use App\Core\Session;
 
 class CartService {
     private CartRepository $cartRepo;
-
+private const MAX_CART_ITEM_QUANTITY = 999;
     public function __construct() {
         $this->cartRepo = new CartRepository();
     }
@@ -49,6 +49,7 @@ class CartService {
         }
     }
 
+   ]
     /**
      * Synchronize guest session cart to user account on login [1.1.1]
      */
@@ -60,23 +61,52 @@ class CartService {
 
         $userCart = $this->getActiveCart($userId, null);
         $guestItems = $this->cartRepo->getCartItems((int)$guestCart['id']);
+        $adjusted = false;
 
-        foreach ($guestItems as $item) {
-            $variantId = $item['variant_id'] ? (int)$item['variant_id'] : null;
-            $existingUserItem = $this->cartRepo->findItemInCart((int)$userCart['id'], (int)$item['product_id'], $variantId);
+        $this->cartRepo->beginTransaction();
+        try {
+            foreach ($guestItems as $item) {
+                $productId = (int)$item['product_id'];
+                $variantId = $item['variant_id'] ? (int)$item['variant_id'] : null;
+                $guestQty = (int)$item['quantity'];
+                $maxAllowed = min(self::MAX_CART_ITEM_QUANTITY, $this->cartRepo->getAvailableStock($productId, $variantId));
+                $existingUserItem = $this->cartRepo->findItemInCart((int)$userCart['id'], $productId, $variantId);
 
-            if ($existingUserItem) {
-                // Merge quantities
-                $newQty = (int)$existingUserItem['quantity'] + (int)$item['quantity'];
-                $this->cartRepo->updateItemQuantity((int)$existingUserItem['id'], $newQty);
-            } else {
-                // Transfer item
-                $this->cartRepo->insertItem((int)$userCart['id'], (int)$item['product_id'], $variantId, (int)$item['quantity']);
+                if ($maxAllowed < 1) {
+                    $adjusted = true;
+                    continue;
+                }
+
+                if ($existingUserItem) {
+                    $combinedQty = (int)$existingUserItem['quantity'] + $guestQty;
+                    $targetQty = min($combinedQty, $maxAllowed);
+                    if ($targetQty !== $combinedQty) {
+                        $adjusted = true;
+                    }
+                    if ($targetQty >= 1 && $targetQty !== (int)$existingUserItem['quantity']) {
+                        $this->cartRepo->updateItemQuantity((int)$existingUserItem['id'], $targetQty);
+                    }
+                } else {
+                    $targetQty = min($guestQty, $maxAllowed);
+                    if ($targetQty !== $guestQty) {
+                        $adjusted = true;
+                    }
+                    if ($targetQty >= 1) {
+                        $this->cartRepo->insertItem((int)$userCart['id'], $productId, $variantId, $targetQty);
+                    }
+                }
             }
+
+            $this->cartRepo->deleteCart((int)$guestCart['id']);
+            $this->cartRepo->commit();
+        } catch (\Throwable $error) {
+            $this->cartRepo->rollBack();
+            throw $error;
         }
 
-        // Delete guest cart safely
-        $this->cartRepo->deleteCart((int)$guestCart['id']);
+        if ($adjusted) {
+            Session::set('flash_error', 'Some cart item quantities were capped to the available stock or 999-item limit during sign-in.');
+        }
     }
 
     public function getItems(int $cartId): array {
