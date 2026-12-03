@@ -182,6 +182,7 @@ try {
   const mergeUser = new Client();
   await mergeUser.page('/register');
   check((await mergeUser.post('/register', { name: 'Merge Customer', email: 'merge@example.test', password: mergePassword, contact: '01012345677', city: 'Cairo', address: 'Test street' })).location === '/', 'Cart merge test customer registers');
+  await mergeUser.page('/');
   check((await mergeUser.post('/cart/add', { product_id: fixtures.second, quantity: 600 })).location === '/cart', 'Customer adds 600 items to cart');
   const mergeGuest = new Client();
   await mergeGuest.page('/login');
