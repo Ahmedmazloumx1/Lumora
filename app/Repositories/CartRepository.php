@@ -139,4 +139,39 @@ class CartRepository {
         $stmt = $this->db->prepare("DELETE FROM carts WHERE id = :id");
         $stmt->execute(['id' => $cartId]);
     }
+    public function beginTransaction(): void {
+        if (!$this->db->inTransaction()) {
+            $this->db->beginTransaction();
+        }
+    }
+
+    public function commit(): void {
+        if ($this->db->inTransaction()) {
+            $this->db->commit();
+        }
+    }
+
+    public function rollBack(): void {
+        if ($this->db->inTransaction()) {
+            $this->db->rollBack();
+        }
+    }
+
+    public function getAvailableStock(int $productId, ?int $variantId): int {
+        $stmt = $this->db->prepare("SELECT stock_qty FROM products WHERE id = :id AND status = 'Active' AND deleted_at IS NULL LIMIT 1");
+        $stmt->execute(['id' => $productId]);
+        $stock = $stmt->fetchColumn();
+        if ($stock === false) {
+            return 0;
+        }
+        if ($variantId !== null) {
+            $variantStmt = $this->db->prepare('SELECT stock_qty FROM product_variants WHERE id = :id AND product_id = :product_id LIMIT 1');
+            $variantStmt->execute(['id' => $variantId, 'product_id' => $productId]);
+            $stock = $variantStmt->fetchColumn();
+            if ($stock === false) {
+                return 0;
+            }
+        }
+        return max(0, (int)$stock);
+    }
 }
