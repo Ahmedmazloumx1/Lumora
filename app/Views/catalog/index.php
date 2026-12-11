@@ -198,6 +198,34 @@
             </div>
         </div>
 
+        <?php
+            $sortLabels = ['newest' => 'Newest first', 'price_asc' => 'Price: low to high', 'price_desc' => 'Price: high to low'];
+            $pageUrl = static function (int $target) use ($search_keyword, $active_category, $sort): string {
+                return '/products?' . http_build_query(array_filter([
+                    'search' => $search_keyword, 'category' => $active_category,
+                    'sort' => $sort !== 'newest' ? $sort : null, 'page' => $target > 1 ? $target : null,
+                ], static fn($value) => $value !== null && $value !== ''));
+            };
+        ?>
+        <form method="GET" action="/products" class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4" id="catalogSortForm">
+            <p class="mb-0 text-muted small" id="catalogCount"><?php echo (int)$total; ?> artwork<?php echo (int)$total === 1 ? '' : 's'; ?><?php if ($pages > 1) { ?> &middot; page <?php echo (int)$page; ?> of <?php echo (int)$pages; ?><?php } ?></p>
+            <?php if ($search_keyword !== '') { ?><input type="hidden" name="search" value="<?php echo htmlspecialchars($search_keyword); ?>"><?php } ?>
+            <?php if ($active_category) { ?><input type="hidden" name="category" value="<?php echo htmlspecialchars($active_category); ?>"><?php } ?>
+            <div class="d-flex align-items-center gap-2">
+                <label for="catalogSort" class="small text-muted mb-0">Sort by</label>
+                <select id="catalogSort" name="sort" class="form-select form-select-sm bg-dark text-white border-secondary" style="width: auto;" onchange="this.form.submit()">
+                    <?php foreach ($sortLabels as $value => $label) { ?>
+                        <option value="<?php echo $value; ?>" <?php echo $sort === $value ? 'selected' : ''; ?>><?php echo $label; ?></option>
+                    <?php } ?>
+                </select>
+                <noscript><button type="submit" class="btn btn-sm btn-outline-light">Apply</button></noscript>
+            </div>
+        </form>
+
+        <?php if (!empty($page_notice)) { ?>
+            <div class="alert alert-warning small" role="status"><?php echo htmlspecialchars($page_notice); ?></div>
+        <?php } ?>
+
         <!-- No Products Found Alert Placeholder -->
         <div id="noProductsAlert" class="text-center py-5 d-none border border-secondary rounded p-4" style="background-color: rgba(212, 175, 55, 0.02); border-color: rgba(212, 175, 55, 0.15) !important;">
             <i class="fa-solid fa-triangle-exclamation text-warning fa-3x mb-3" style="color: var(--accent-gold) !important;"></i>
@@ -245,6 +273,24 @@
                 </div>
             <?php } ?>
         </div>
+
+        <?php if ($pages > 1) { ?>
+        <nav class="mt-5" aria-label="Catalog pages">
+            <ul class="pagination justify-content-center flex-wrap">
+                <li class="page-item <?php echo $page <= 1 ? 'disabled' : ''; ?>">
+                    <a class="page-link bg-dark text-white border-secondary" href="<?php echo htmlspecialchars($pageUrl(max(1, $page - 1))); ?>" rel="prev" <?php echo $page <= 1 ? 'aria-disabled="true" tabindex="-1"' : ''; ?>>Previous</a>
+                </li>
+                <?php for ($p = 1; $p <= $pages; $p++) { ?>
+                    <li class="page-item <?php echo $p === $page ? 'active' : ''; ?>">
+                        <a class="page-link <?php echo $p === $page ? 'border-warning text-dark bg-warning' : 'bg-dark text-white border-secondary'; ?>" href="<?php echo htmlspecialchars($pageUrl($p)); ?>" <?php echo $p === $page ? 'aria-current="page"' : ''; ?>><?php echo $p; ?></a>
+                    </li>
+                <?php } ?>
+                <li class="page-item <?php echo $page >= $pages ? 'disabled' : ''; ?>">
+                    <a class="page-link bg-dark text-white border-secondary" href="<?php echo htmlspecialchars($pageUrl(min($pages, $page + 1))); ?>" rel="next" <?php echo $page >= $pages ? 'aria-disabled="true" tabindex="-1"' : ''; ?>>Next</a>
+                </li>
+            </ul>
+        </nav>
+        <?php } ?>
     </div>
 
     <!-- Safe dynamic footer include [1.1.1] -->

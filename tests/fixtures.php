@@ -37,6 +37,13 @@ switch ($argv[1] ?? '') {
         }
         echo 'Failed checkout rolled back.';
         break;
+    case 'catalog-pages':
+        $stmt = $db->prepare("INSERT INTO products (category_id,name,slug,price,stock_qty,status) VALUES (1,:name,:slug,:price,5,'Active')");
+        for ($i = 1; $i <= 14; $i++) {
+            $stmt->execute(['name' => sprintf('Page Art %02d', $i), 'slug' => sprintf('page-art-%02d', $i), 'price' => 1000 + $i * 10]);
+        }
+        echo $db->query("SELECT COUNT(*) FROM products WHERE status='Active' AND deleted_at IS NULL")->fetchColumn();
+        break;
     case 'order-id':
         echo $db->query('SELECT id FROM orders LIMIT 1')->fetchColumn();
         break;
