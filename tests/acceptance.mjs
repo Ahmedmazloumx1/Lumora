@@ -827,10 +827,12 @@ try {
     ];
   });
   await tc('LMR-124', 'LMR-36 AC2-AC3 duplicates are Drafts with unique slug/SKU', async () => {
+    const dupSql = "SELECT slug, sku, status FROM products WHERE slug LIKE 'lumora-sample-wall-art-%'";
+    const existing = new Set(sqlRows(dupSql).map(d => d.slug));
     await admin.page('/admin/products');
     await admin.post('/admin/products/duplicate', { product_id: fx.first });
     await admin.post('/admin/products/duplicate', { product_id: fx.first });
-    const dups = sqlRows("SELECT slug, sku, status FROM products WHERE slug LIKE 'lumora-sample-wall-art-%'");
+    const dups = sqlRows(dupSql).filter(d => !existing.has(d.slug));
     const r125 = results.find(r => r.key === 'LMR-125');
     return [
       [dups.length === 2 && dups.every(d => d.status === 'Draft'), `${dups.length} duplicates created as ${[...new Set(dups.map(d => d.status))].join('/')}`],
@@ -878,38 +880,170 @@ try {
   });
 
   // ---------- LMR-38 / LMR-56 / LMR-57 Product authoring ----------
+  const tag = () => randomBytes(3).toString('hex');
+  const productRow = slug => sqlRows("SELECT id, name, slug, sku, price, stock_qty, status FROM products WHERE slug = '" + slug.replace(/[^a-z0-9-]/g, '') + "'")[0] || null;
+  const galleryRows = id => sqlRows('SELECT id, image_path FROM product_gallery WHERE product_id = ' + Number(id) + ' ORDER BY display_order, id');
+  const productForm = (name, extra = {}) => ({ name, slug: '', sku: '', price: '300', sale_price: '', stock_qty: '2', category_id: '1', status: 'Draft', short_description: '', description: '', ...extra });
+  const uploadGallery = async (productId, blob, name) => {
+    await admin.refresh();
+    const form = new FormData();
+    form.set('csrf_token', admin.token);
+    form.set('product_id', String(productId));
+    form.set('gallery_image', blob, name);
+    return admin.request('/admin/products/gallery/upload', form);
+  };
   await tc('LMR-129', 'LMR-38 AC1 admin product create/edit forms', async () => {
-    const page = await admin.page('/admin/products');
+    const t = tag();
     const create = await admin.request('/admin/products/create');
-    const edit = await admin.request(`/admin/products/edit?id=${fx.first}`);
+    const made = await admin.post('/admin/products/store', productForm('Acceptance Print ' + t, { sku: 'ACC-' + t, short_description: 'Short ' + t }));
+    const row = productRow('acceptance-print-' + t);
+    const edit = row ? await admin.request('/admin/products/edit?id=' + row.id) : { status: 0, text: '' };
+    const saved = row ? await admin.post('/admin/products/update', productForm('Acceptance Print ' + t + ' v2', { product_id: row.id, slug: row.slug, sku: row.sku, price: '310', stock_qty: '5' })) : {};
+    const after = row ? productRow(row.slug) : null;
     return [
-      [create.status === 200 || /name="sku"/.test(page), `Create form: GET /admin/products/create returned ${create.status}; inventory page has ${/name="sku"/.test(page) ? 'a' : 'no'} product form`],
-      [edit.status === 200, `Edit form: GET /admin/products/edit returned ${edit.status}`],
+      [create.status === 200 && /name="name"/.test(create.text) && /name="sku"/.test(create.text), 'Create form: GET /admin/products/create returned ' + create.status],
+      [!!row && /^\/admin\/products\/edit\?id=\d+$/.test(made.location || ''), row ? 'Created "' + row.name + '" (slug ' + row.slug + ') and redirected to its edit page' : 'POST /admin/products/store returned ' + made.status + ' and created no product'],
+      [edit.status === 200 && edit.text.includes('value="Acceptance Print ' + t + '"'), 'Edit form: GET /admin/products/edit returned ' + edit.status + ' with the saved values'],
+      [!!after && after.name.endsWith('v2') && Number(after.price) === 310 && Number(after.stock_qty) === 5 && saved.location === made.location, after ? 'Update saved name, price 310 and stock 5' : 'Update could not be verified'],
     ];
   });
   await tc('LMR-130', 'LMR-38 AC2 gallery upload, reorder and removal', async () => {
-    const page = await admin.page('/admin/products');
-    return [[/gallery|reorder|product_gallery/i.test(page) && /type="file"/.test(page), 'Inventory page offers gallery upload/reorder/removal controls']];
+    const t = tag();
+    await admin.post('/admin/products/store', productForm('Gallery Print ' + t));
+    const row = productRow('gallery-print-' + t);
+    if (!row) return [[false, 'Product authoring is unavailable (POST /admin/products/store created nothing), so no gallery can be managed']];
+    for (const n of ['a.png', 'b.png', 'c.png']) await uploadGallery(row.id, new Blob([png], { type: 'image/png' }), n);
+    const added = galleryRows(row.id);
+    await admin.post('/admin/products/gallery/move', { product_id: row.id, image_id: added[2]?.id, direction: 'up' });
+    const moved = galleryRows(row.id);
+    await admin.post('/admin/products/gallery/remove', { product_id: row.id, image_id: moved[0]?.id });
+    const left = galleryRows(row.id);
+    return [
+      [added.length === 3, added.length + ' of 3 images uploaded'],
+      [moved.map(r => r.id).join() === [added[0]?.id, added[2]?.id, added[1]?.id].join(), 'Moving the third image up gives order ' + moved.map(r => r.id).join(', ')],
+      [left.length === 2 && left[0].id === added[2]?.id, 'Removing the first image leaves ' + left.length + ' images in order ' + left.map(r => r.id).join(', ')],
+    ];
   });
   await tc('LMR-131', 'LMR-38 AC3 draft/publish changes and validation feedback', async () => {
-    const page = await admin.page('/admin/products');
-    return [[/publish|status/i.test(page) && /name="status"/.test(page), 'Inventory page offers a Draft/Active status control']];
+    const t = tag();
+    const name = 'Status Print ' + t;
+    await admin.post('/admin/products/store', productForm(name));
+    const row = productRow('status-print-' + t);
+    const hidden = !(await guest.page('/products')).includes(name);
+    if (row) await admin.post('/admin/products/update', productForm(name, { product_id: row.id, slug: row.slug, status: 'Active' }));
+    const shown = (await guest.page('/products')).includes(name);
+    const invalid = await admin.post('/admin/products/store', productForm('', { price: '-1' }));
+    return [
+      [!!row && row.status === 'Draft' && hidden, row ? 'Draft product saved and hidden from /products' : 'No product could be created'],
+      [!!row && productRow(row.slug).status === 'Active' && shown, 'Publishing (status Active) makes it visible on /products: ' + shown],
+      [invalid.status === 200 && invalid.text.includes('The product was not saved') && invalid.text.includes('Product name is required'), 'Invalid submission returns the form with validation messages (HTTP ' + invalid.status + ')'],
+    ];
   });
   await tc('LMR-169', 'LMR-56 AC1 only admins with CSRF can create/edit products', async () => {
-    const r = await admin.request('/admin/products/create');
-    return [[r.status === 200, `Product create route returned ${r.status}`]];
+    const t = tag();
+    const before = sqlValue('SELECT COUNT(*) FROM products');
+    const asCustomer = await custA.request('/admin/products/create');
+    const custPost = await custA.post('/admin/products/store', productForm('Customer Print ' + t));
+    await admin.refresh();
+    const forged = await admin.request('/admin/products/store', { csrf_token: 'forged', ...productForm('Forged Print ' + t) });
+    const afterRejected = sqlValue('SELECT COUNT(*) FROM products');
+    const legit = await admin.post('/admin/products/store', productForm('Admin Print ' + t));
+    return [
+      [asCustomer.status !== 200 && !/name="sku"/.test(asCustomer.text), 'Customer GET /admin/products/create is refused (HTTP ' + asCustomer.status + (asCustomer.location ? ' to ' + asCustomer.location : '') + ')'],
+      [custPost.status !== 200 || !/edit\?id=/.test(custPost.location || ''), 'Customer POST /admin/products/store is refused (HTTP ' + custPost.status + ')'],
+      [forged.status === 403, 'Admin POST with a forged CSRF token returns HTTP ' + forged.status],
+      [Number(afterRejected) === Number(before), 'Refused requests created nothing (' + before + ' products before and after)'],
+      [!!productRow('admin-print-' + t) && /edit\?id=/.test(legit.location || ''), 'Admin with a valid token creates the product: ' + !!productRow('admin-print-' + t)],
+    ];
   });
   await tc('LMR-170', 'LMR-56 AC2 unique identifiers and non-negative values validated', async () => {
-    const r = await admin.request('/admin/products/edit?id=1');
-    return [[r.status === 200, `Product edit route returned ${r.status}`]];
+    const t = tag();
+    await admin.post('/admin/products/store', productForm('Unique Print ' + t, { sku: 'UNQ-' + t }));
+    const before = sqlValue('SELECT COUNT(*) FROM products');
+    const dupSlug = await admin.post('/admin/products/store', productForm('Unique Print ' + t, { sku: 'UNQ2-' + t }));
+    const dupSku = await admin.post('/admin/products/store', productForm('Other Print ' + t, { sku: 'UNQ-' + t }));
+    const negative = await admin.post('/admin/products/store', productForm('Negative Print ' + t, { price: '-10', stock_qty: '-3' }));
+    const after = sqlValue('SELECT COUNT(*) FROM products');
+    return [
+      [!!productRow('unique-print-' + t), 'Baseline product created'],
+      [dupSlug.text.includes('Another product already uses this URL slug'), 'Duplicate slug rejected with a message'],
+      [dupSku.text.includes('Another product already uses this SKU'), 'Duplicate SKU rejected with a message'],
+      [negative.text.includes('Price must be a number of 0 or more') && negative.text.includes('Stock must be a whole number of 0 or more'), 'Negative price and stock rejected with messages'],
+      [Number(after) === Number(before), 'No product created by the rejected submissions (' + before + ' before, ' + after + ' after)'],
+    ];
   });
   await tc('LMR-171', 'LMR-57 AC1 gallery uploads use MIME/size restrictions', async () => {
-    const page = await admin.page('/admin/products');
-    return [[/type="file"/.test(page), 'Inventory page has a gallery upload control']];
+    const t = tag();
+    await admin.post('/admin/products/store', productForm('Upload Print ' + t));
+    const row = productRow('upload-print-' + t);
+    if (!row) return [[false, 'Product authoring is unavailable, so no gallery upload could be attempted']];
+    const fake = await uploadGallery(row.id, new Blob([Buffer.from('<?php echo 1; ?>')], { type: 'image/png' }), 'evil.png');
+    const fakeMsg = await admin.page('/admin/products/edit?id=' + row.id);
+    const big = Buffer.concat([png, Buffer.alloc(5 * 1024 * 1024 + 10)]);
+    await uploadGallery(row.id, new Blob([big], { type: 'image/png' }), 'big.png');
+    const bigMsg = await admin.page('/admin/products/edit?id=' + row.id);
+    await uploadGallery(row.id, new Blob([png], { type: 'image/png' }), 'ok photo.png');
+    const rows = galleryRows(row.id);
+    return [
+      [fakeMsg.includes('Invalid file format') && fake.location, 'PHP text renamed to .png is rejected by content inspection'],
+      [bigMsg.includes('5MB'), 'File over 5 MB is rejected with a size message'],
+      [rows.length === 1 && /^[a-f0-9]{32}\.png$/.test(rows[0].image_path), 'Only the valid PNG was stored, under a random name: ' + (rows[0]?.image_path || 'none')],
+    ];
   });
   await tc('LMR-172', 'LMR-57 AC2 image ordering and removal persist', async () => {
-    const page = await admin.page('/admin/products');
-    return [[/display_order|reorder/i.test(page), 'Inventory page has image ordering controls']];
+    const t = tag();
+    const name = 'Order Print ' + t;
+    await admin.post('/admin/products/store', productForm(name, { status: 'Active' }));
+    const row = productRow('order-print-' + t);
+    if (!row) return [[false, 'Product authoring is unavailable, so no image order can be set']];
+    for (const n of ['one.png', 'two.png']) await uploadGallery(row.id, new Blob([png], { type: 'image/png' }), n);
+    const added = galleryRows(row.id);
+    await admin.post('/admin/products/gallery/move', { product_id: row.id, image_id: added[1].id, direction: 'up' });
+    const products = await guest.page('/products');
+    await admin.post('/admin/products/gallery/remove', { product_id: row.id, image_id: added[0].id });
+    const left = galleryRows(row.id);
+    return [
+      [galleryRows(row.id)[0]?.id === added[1].id, 'New order persisted in product_gallery.display_order'],
+      [products.includes('/public/img/' + added[1].image_path), 'Storefront list shows the image moved to first place as the main image'],
+      [left.length === 1 && !existsSync(resolve(root, 'public/img', added[0].image_path)), 'Removed image is gone from the gallery and from public/img'],
+    ];
+  });
+
+  // ---------- LMR-21 Sorting and pagination ----------
+  const sortTag = randomBytes(3).toString('hex');
+  for (let i = 1; i <= 14; i++) sqlExec("INSERT INTO products (category_id, name, slug, price, stock_qty, status) VALUES (1, 'Sortable " + sortTag + ' ' + String(i).padStart(2, '0') + "', 'sortable-" + sortTag + '-' + i + "', " + (2000 + i * 10) + ", 4, 'Active')");
+  const sortQ = 'search=Sortable+' + sortTag;
+  const cardCount = html => (html.match(/class="product-price/g) || []).length;
+  const sortedNums = html => [...new Set([...html.matchAll(new RegExp('Sortable ' + sortTag + ' (\\d\\d)', 'g'))].map(m => Number(m[1])))];
+  await tc('LMR-74', 'LMR-21 AC1 sort by newest and price through an allowlist', async () => {
+    const desc = sortedNums(await guest.page('/products?' + sortQ + '&sort=price_desc'));
+    const asc = sortedNums(await guest.page('/products?' + sortQ + '&sort=price_asc'));
+    const bad = await guest.page('/products?' + sortQ + '&sort=price%3B+DROP+TABLE+products');
+    return [
+      [desc.length > 0 && desc[0] === 14 && desc.every((n, i) => i === 0 || desc[i - 1] > n), 'Price high-to-low order: ' + desc.join(', ')],
+      [asc.length > 0 && asc[0] === 1 && asc.every((n, i) => i === 0 || asc[i - 1] < n), 'Price low-to-high order: ' + asc.join(', ')],
+      [noPhpError(bad) && /value="newest" selected/.test(bad), 'An unlisted sort value is ignored (falls back to newest, no SQL error)'],
+    ];
+  });
+  await tc('LMR-75', 'LMR-21 AC2 pagination keeps search/category/sort with stable order', async () => {
+    const p1 = await guest.page('/products?' + sortQ + '&sort=price_desc');
+    const p2 = await guest.page('/products?' + sortQ + '&sort=price_desc&page=2');
+    const all = [...sortedNums(p1), ...sortedNums(p2)];
+    return [
+      [cardCount(p1) === 12, 'Page 1 shows ' + cardCount(p1) + ' of 14 matching products'],
+      [p1.includes('page=2') && p1.includes('sort=price_desc') && p1.includes('search=Sortable+' + sortTag), 'Page links keep the search and sort parameters'],
+      [all.length === 14 && new Set(all).size === 14 && all.every((n, i) => i === 0 || all[i - 1] > n), 'Pages 1 and 2 together list all 14 once, in order'],
+    ];
+  });
+  await tc('LMR-76', 'LMR-21 AC3 empty and out-of-range pages handled with bounded queries', async () => {
+    const beyond = await guest.page('/products?' + sortQ + '&page=99999');
+    const empty = await guest.page('/products?search=no-such-' + sortTag);
+    const all = await guest.page('/products');
+    return [
+      [/does not exist/i.test(beyond) && cardCount(beyond) === 2, 'Out-of-range page shows the last page (' + cardCount(beyond) + ' items) with a notice'],
+      [empty.includes('No products matched your parameters.'), 'Search with no matches shows the empty state'],
+      [cardCount(all) <= 12, 'Unfiltered catalog renders ' + cardCount(all) + ' products (page size bounded at 12)'],
+    ];
   });
 
   // ---------- LMR-39 / LMR-40 Setup and verification ----------

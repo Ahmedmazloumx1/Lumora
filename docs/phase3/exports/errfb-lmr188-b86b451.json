@@ -1,0 +1,96 @@
+{
+  "commit": "b86b451",
+  "run_at": "2026-12-11T03:57:25.725Z",
+  "checks": [
+    {
+      "check": "Login with an unknown account and wrong password",
+      "path": "/login",
+      "alert": {
+        "text": "Incorrect email address or password.",
+        "role": "alert",
+        "aria_live": null
+      },
+      "focus": "body",
+      "fields": [
+        {
+          "field": "email",
+          "accessible_name": "EMAIL ADDRESS",
+          "aria_invalid": null,
+          "described_by": null,
+          "kept_value": true
+        },
+        {
+          "field": "password",
+          "accessible_name": "PASSWORD",
+          "aria_invalid": null,
+          "described_by": null,
+          "kept_value": null
+        }
+      ]
+    },
+    {
+      "check": "Register with an email that is already registered",
+      "path": "/register",
+      "alert": {
+        "text": "This email is already registered in our database.",
+        "role": "alert",
+        "aria_live": null
+      },
+      "focus": "body",
+      "fields": [
+        {
+          "field": "name",
+          "accessible_name": "FULL NAME",
+          "aria_invalid": null,
+          "described_by": null,
+          "kept_value": true
+        },
+        {
+          "field": "email",
+          "accessible_name": "EMAIL ADDRESS",
+          "aria_invalid": null,
+          "described_by": null,
+          "kept_value": true
+        },
+        {
+          "field": "password",
+          "accessible_name": "PASSWORD (minimum 8 characters)",
+          "aria_invalid": null,
+          "described_by": null,
+          "kept_value": null
+        },
+        {
+          "field": "contact",
+          "accessible_name": "CONTACT NUMBER (Egyptian Mobile)",
+          "aria_invalid": null,
+          "described_by": null,
+          "kept_value": true
+        },
+        {
+          "field": "city",
+          "accessible_name": "GOVERNORATE",
+          "aria_invalid": null,
+          "described_by": null,
+          "kept_value": true
+        },
+        {
+          "field": "address",
+          "accessible_name": "DETAILED DELIVERY ADDRESS",
+          "aria_invalid": null,
+          "described_by": null,
+          "kept_value": true
+        }
+      ]
+    },
+    {
+      "check": "Open and close the navigation menu with the keyboard at 375 px",
+      "tabs_to_button": 1,
+      "opened": true,
+      "focus_inside_after_open": true,
+      "focus_kept_in_menu_25_tabs": true,
+      "closed_by_escape": true,
+      "focus_returned_to_button": true
+    }
+  ],
+  "browser": "Chrome/158.0.8127.108"
+}
