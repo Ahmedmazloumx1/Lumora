@@ -120,13 +120,13 @@
 
         <div class="card-body p-4 p-md-5">
             <?php if (!empty($error)) { ?>
-                <div class="alert alert-danger border-0 small text-center" style="background-color: rgba(239, 68, 68, 0.1); color: #f87171;">
+                <div role="alert" class="alert alert-danger border-0 small text-center" style="background-color: rgba(239, 68, 68, 0.1); color: #f87171;">
                     <i class="fa-solid fa-triangle-exclamation me-2"></i> <?php echo htmlspecialchars($error); ?>
                 </div>
             <?php } ?>
             
             <?php if (!empty($success)) { ?>
-                <div class="alert alert-success border-0 small text-center" style="background-color: rgba(16, 185, 129, 0.1); color: #34d399;">
+                <div role="status" class="alert alert-success border-0 small text-center" style="background-color: rgba(16, 185, 129, 0.1); color: #34d399;">
                     <i class="fa-solid fa-circle-check me-2"></i> <?php echo htmlspecialchars($success); ?>
                 </div>
             <?php } ?>
@@ -137,14 +137,14 @@
 
                 <!-- Email address -->
                 <div class="mb-3">
-                    <label class="form-label">EMAIL ADDRESS</label>
-                    <input type="email" class="form-control" name="email" required placeholder="name@domain.com">
+                    <label class="form-label" for="auth-login-email">EMAIL ADDRESS</label>
+                    <input id="auth-login-email" type="email" class="form-control" name="email" required placeholder="name@domain.com">
                 </div>
 
                 <!-- Password -->
                 <div class="mb-4">
-                    <label class="form-label">PASSWORD</label>
-                    <input type="password" class="form-control" name="password" required placeholder="••••••••">
+                    <label class="form-label" for="auth-login-password">PASSWORD</label>
+                    <input id="auth-login-password" type="password" class="form-control" name="password" required placeholder="••••••••">
                 </div>
 
                 <button type="submit" id="submitBtn" class="btn btn-gold w-100 mb-3 d-flex align-items-center justify-content-center">

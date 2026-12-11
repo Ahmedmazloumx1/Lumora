@@ -157,13 +157,13 @@
             <h2 class="fw-bold mb-4" style="font-family: var(--font-headings); font-size: 2.25rem; letter-spacing: 0.5px;">MANAGE CATEGORY COLLECTIONS</h2>
 
             <?php if (!empty($success)) { ?>
-                <div class="alert alert-success border-0 small text-center mb-4" style="background-color: rgba(16, 185, 129, 0.1); color: #34d399;">
+                <div role="status" class="alert alert-success border-0 small text-center mb-4" style="background-color: rgba(16, 185, 129, 0.1); color: #34d399;">
                     <i class="fa-solid fa-circle-check me-2"></i> <?php echo htmlspecialchars($success); ?>
                 </div>
             <?php } ?>
 
             <?php if (!empty($error)) { ?>
-                <div class="alert alert-danger border-0 small text-center mb-4" style="background-color: rgba(239, 68, 68, 0.1); color: #f87171;">
+                <div role="alert" class="alert alert-danger border-0 small text-center mb-4" style="background-color: rgba(239, 68, 68, 0.1); color: #f87171;">
                     <i class="fa-solid fa-triangle-exclamation me-2"></i> <?php echo htmlspecialchars($error); ?>
                 </div>
             <?php } ?>
@@ -177,8 +177,8 @@
                         <form method="POST" action="/admin/categories/add">
                             <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(\App\Core\Session::get('csrf_token')); ?>">
                             <div class="mb-3">
-                                <label class="form-label mb-2">CATEGORY / COLLECTION NAME</label>
-                                <input type="text" class="form-control" name="category_name" required placeholder="E.g., Posters, Keychains, LED Signs">
+                                <label class="form-label mb-2" for="admin-categories-category-name">CATEGORY / COLLECTION NAME</label>
+                                <input id="admin-categories-category-name" type="text" class="form-control" name="category_name" required placeholder="E.g., Posters, Keychains, LED Signs">
                             </div>
                             <button type="submit" class="btn btn-gold w-100 py-2.5">SAVE CATEGORY</button>
                         </form>

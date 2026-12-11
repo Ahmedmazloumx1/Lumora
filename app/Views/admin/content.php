@@ -162,13 +162,13 @@
             <h2 class="fw-bold mb-4" style="font-family: var(--font-headings); font-size: 2.25rem; letter-spacing: 0.5px;">WEB CONTENT CMS</h2>
 
             <?php if (!empty($success)) { ?>
-                <div class="alert alert-success border-0 small text-center mb-4" style="background-color: rgba(16, 185, 129, 0.1); color: #34d399;">
+                <div role="status" class="alert alert-success border-0 small text-center mb-4" style="background-color: rgba(16, 185, 129, 0.1); color: #34d399;">
                     <i class="fa-solid fa-circle-check me-2"></i> <?php echo htmlspecialchars($success); ?>
                 </div>
             <?php } ?>
 
             <?php if (!empty($error)) { ?>
-                <div class="alert alert-danger border-0 small text-center mb-4" style="background-color: rgba(239, 68, 68, 0.1); color: #f87171;">
+                <div role="alert" class="alert alert-danger border-0 small text-center mb-4" style="background-color: rgba(239, 68, 68, 0.1); color: #f87171;">
                     <i class="fa-solid fa-triangle-exclamation me-2"></i> <?php echo htmlspecialchars($error); ?>
                 </div>
             <?php } ?>
@@ -196,20 +196,20 @@
                         <div class="tab-pane fade show active" id="general" role="tabpanel">
                             <div class="row g-4">
                                 <div class="col-md-6">
-                                    <label class="form-label mb-2">UPDATE BRAND LOGO</label>
-                                    <input type="file" class="form-control" name="site_logo" accept="image/*">
+                                    <label class="form-label mb-2" for="admin-content-site-logo">UPDATE BRAND LOGO</label>
+                                    <input id="admin-content-site-logo" type="file" class="form-control" name="site_logo" accept="image/*">
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label mb-2">CONTACT EMAIL ADDRESS</label>
-                                    <input type="email" class="form-control" name="contact_email" value="<?php echo htmlspecialchars(\App\Helpers\SettingsHelper::get('contact_email', 'consignee@domain.com')); ?>">
+                                    <label class="form-label mb-2" for="admin-content-contact-email">CONTACT EMAIL ADDRESS</label>
+                                    <input id="admin-content-contact-email" type="email" class="form-control" name="contact_email" value="<?php echo htmlspecialchars(\App\Helpers\SettingsHelper::get('contact_email', 'consignee@domain.com')); ?>">
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label mb-2">CONTACT PHONE NUMBER</label>
-                                    <input type="text" class="form-control" name="contact_phone" value="<?php echo htmlspecialchars(\App\Helpers\SettingsHelper::get('contact_phone', '01012345678')); ?>">
+                                    <label class="form-label mb-2" for="admin-content-contact-phone">CONTACT PHONE NUMBER</label>
+                                    <input id="admin-content-contact-phone" type="text" class="form-control" name="contact_phone" value="<?php echo htmlspecialchars(\App\Helpers\SettingsHelper::get('contact_phone', '01012345678')); ?>">
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label mb-2">INSTAGRAM PROFILE LINK</label>
-                                    <input type="url" class="form-control" name="social_instagram" value="<?php echo htmlspecialchars(\App\Helpers\SettingsHelper::get('social_instagram', 'https://instagram.com')); ?>">
+                                    <label class="form-label mb-2" for="admin-content-social-instagram">INSTAGRAM PROFILE LINK</label>
+                                    <input id="admin-content-social-instagram" type="url" class="form-control" name="social_instagram" value="<?php echo htmlspecialchars(\App\Helpers\SettingsHelper::get('social_instagram', 'https://instagram.com')); ?>">
                                 </div>
                             </div>
                         </div>
@@ -217,20 +217,20 @@
                         <!-- Tab 2: Corporate Pages Content -->
                         <div class="tab-pane fade" id="pages" role="tabpanel">
                             <div class="mb-4">
-                                <label class="form-label mb-2">ABOUT US DESCRIPTION</label>
-                                <textarea class="form-control" name="about_us_content" rows="4"><?php echo htmlspecialchars(\App\Helpers\SettingsHelper::get('about_us_content', '')); ?></textarea>
+                                <label class="form-label mb-2" for="admin-content-about-us-content">ABOUT US DESCRIPTION</label>
+                                <textarea id="admin-content-about-us-content" class="form-control" name="about_us_content" rows="4"><?php echo htmlspecialchars(\App\Helpers\SettingsHelper::get('about_us_content', '')); ?></textarea>
                             </div>
                             <div class="mb-4">
-                                <label class="form-label mb-2">TERMS OF SERVICE POLICY</label>
-                                <textarea class="form-control" name="policy_terms_content" rows="4"><?php echo htmlspecialchars(\App\Helpers\SettingsHelper::get('policy_terms_content', '')); ?></textarea>
+                                <label class="form-label mb-2" for="admin-content-policy-terms-content">TERMS OF SERVICE POLICY</label>
+                                <textarea id="admin-content-policy-terms-content" class="form-control" name="policy_terms_content" rows="4"><?php echo htmlspecialchars(\App\Helpers\SettingsHelper::get('policy_terms_content', '')); ?></textarea>
                             </div>
                             <div class="mb-4">
-                                <label class="form-label mb-2">PRIVACY POLICY</label>
-                                <textarea class="form-control" name="policy_privacy_content" rows="4"><?php echo htmlspecialchars(\App\Helpers\SettingsHelper::get('policy_privacy_content', '')); ?></textarea>
+                                <label class="form-label mb-2" for="admin-content-policy-privacy-content">PRIVACY POLICY</label>
+                                <textarea id="admin-content-policy-privacy-content" class="form-control" name="policy_privacy_content" rows="4"><?php echo htmlspecialchars(\App\Helpers\SettingsHelper::get('policy_privacy_content', '')); ?></textarea>
                             </div>
                             <div class="mb-4">
-                                <label class="form-label mb-2">RETURNS & REFUND POLICY</label>
-                                <textarea class="form-control" name="policy_refund_content" rows="4"><?php echo htmlspecialchars(\App\Helpers\SettingsHelper::get('policy_refund_content', '')); ?></textarea>
+                                <label class="form-label mb-2" for="admin-content-policy-refund-content">RETURNS & REFUND POLICY</label>
+                                <textarea id="admin-content-policy-refund-content" class="form-control" name="policy_refund_content" rows="4"><?php echo htmlspecialchars(\App\Helpers\SettingsHelper::get('policy_refund_content', '')); ?></textarea>
                             </div>
                         </div>
 
@@ -248,12 +248,12 @@
                                 ?>
                                     <div class="row g-3 mb-3 align-items-end pb-3 border-bottom border-dark">
                                         <div class="col-md-5">
-                                            <label class="form-label mb-2">QUESTION #<?php echo $i + 1; ?></label>
-                                            <input type="text" class="form-control" name="faq_questions[]" value="<?php echo htmlspecialchars($q); ?>" placeholder="E.g., How thick is the acrylic?">
+                                            <label class="form-label mb-2" for="admin-content-faq-question-<?php echo $i + 1; ?>">QUESTION #<?php echo $i + 1; ?></label>
+                                            <input id="admin-content-faq-question-<?php echo $i + 1; ?>" type="text" class="form-control" name="faq_questions[]" value="<?php echo htmlspecialchars($q); ?>" placeholder="E.g., How thick is the acrylic?">
                                         </div>
                                         <div class="col-md-7">
-                                            <label class="form-label mb-2">ANSWER #<?php echo $i + 1; ?></label>
-                                            <input type="text" class="form-control" name="faq_answers[]" value="<?php echo htmlspecialchars($a); ?>" placeholder="E.g., All custom panels are constructed using premium 3mm acrylic.">
+                                            <label class="form-label mb-2" for="admin-content-faq-answer-<?php echo $i + 1; ?>">ANSWER #<?php echo $i + 1; ?></label>
+                                            <input id="admin-content-faq-answer-<?php echo $i + 1; ?>" type="text" class="form-control" name="faq_answers[]" value="<?php echo htmlspecialchars($a); ?>" placeholder="E.g., All custom panels are constructed using premium 3mm acrylic.">
                                         </div>
                                     </div>
                                 <?php } ?>
