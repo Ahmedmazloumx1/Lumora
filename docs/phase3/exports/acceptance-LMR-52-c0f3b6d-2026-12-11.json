@@ -1,10 +1,10 @@
 {
   "commit": "c0f3b6d",
-  "run_at": "2026-12-11T01:34:56.268Z",
+  "run_at": "2026-12-11T02:09:08.849Z",
   "php": "8.0.30",
-  "server_restarts": 3,
+  "server_restarts": 2,
   "passed": 56,
-  "failed": 12,
+  "failed": 15,
   "results": [
     {
       "key": "LMR-62",
@@ -312,9 +312,9 @@
       "title": "LMR-28 AC2-AC3 shipping tiers 50/70/90 and order number",
       "status": "Pass",
       "observations": [
-        "OK: Cairo: shipping 50.00 (expected 50), total 1050.00, order LMR-20261211-750385 shown on confirmation",
-        "OK: Alexandria: shipping 70.00 (expected 70), total 570.00, order LMR-20261211-C36706 shown on confirmation",
-        "OK: Aswan: shipping 90.00 (expected 90), total 590.00, order LMR-20261211-D40204 shown on confirmation"
+        "OK: Cairo: shipping 50.00 (expected 50), total 1050.00, order LMR-20261211-C21B55 shown on confirmation",
+        "OK: Alexandria: shipping 70.00 (expected 70), total 570.00, order LMR-20261211-2A4C83 shown on confirmation",
+        "OK: Aswan: shipping 90.00 (expected 90), total 590.00, order LMR-20261211-80363E shown on confirmation"
       ]
     },
     {
@@ -407,7 +407,7 @@
       "title": "LMR-31 AC2 uploads are MIME-checked, size-limited and renamed",
       "status": "Pass",
       "observations": [
-        "OK: Valid PNG stored under a random name (fd20c7ffdec26ba9f695b2585a76154e.png)",
+        "OK: Valid PNG stored under a random name (eb55208f3a8bd23b4c6bcd5a2d7a0890.png)",
         "OK: PHP content disguised as PNG rejected; no request saved",
         "OK: Size limit of 5 MB enforced in UploadService (code inspection)"
       ]
@@ -436,7 +436,7 @@
       "status": "Pass",
       "observations": [
         "OK: Customer name and specification visible",
-        "OK: Uploaded reference fd20c7ffdec26ba9f695b2585a76154e.png linked on the review screen",
+        "OK: Uploaded reference eb55208f3a8bd23b4c6bcd5a2d7a0890.png linked on the review screen",
         "OK: Status rules: LMR-113 Pass"
       ]
     },
@@ -455,7 +455,7 @@
       "title": "LMR-33 AC3 logo upload appears in the header",
       "status": "Pass",
       "observations": [
-        "OK: Logo 593ab46c4dad3096a88dbd1ca176be93.png saved and shown in the storefront header"
+        "OK: Logo a82217dade1339fa41b64b3a3b28f866.png saved and shown in the storefront header"
       ]
     },
     {
@@ -518,7 +518,7 @@
       "status": "Pass",
       "observations": [
         "OK: 2 duplicates created as Draft",
-        "OK: Unique slugs/SKUs: lumora-sample-wall-art-6b1b5324f3d09/LMR-DEMO-001-9458da66, lumora-sample-wall-art-6b1b53250dca7/LMR-DEMO-001-aa72e18f",
+        "OK: Unique slugs/SKUs: lumora-sample-wall-art-6b1b5b3169e71/LMR-DEMO-001-5a6b2d63, lumora-sample-wall-art-6b1b5b316e21f/LMR-DEMO-001-37ca0b4f",
         "OK: Soft deletion: LMR-125 Pass"
       ]
     },
@@ -560,8 +560,10 @@
       "title": "LMR-38 AC1 admin product create/edit forms",
       "status": "Fail",
       "observations": [
-        "FAILED: Create form: GET /admin/products/create returned 404; inventory page has no product form",
-        "FAILED: Edit form: GET /admin/products/edit returned 404"
+        "FAILED: Create form: GET /admin/products/create returned 404",
+        "FAILED: POST /admin/products/store returned 404 and created no product",
+        "FAILED: Edit form: GET /admin/products/edit returned 0 with the saved values",
+        "FAILED: Update could not be verified"
       ]
     },
     {
@@ -569,7 +571,7 @@
       "title": "LMR-38 AC2 gallery upload, reorder and removal",
       "status": "Fail",
       "observations": [
-        "FAILED: Inventory page offers gallery upload/reorder/removal controls"
+        "FAILED: Product authoring is unavailable (POST /admin/products/store created nothing), so no gallery can be managed"
       ]
     },
     {
@@ -577,7 +579,9 @@
       "title": "LMR-38 AC3 draft/publish changes and validation feedback",
       "status": "Fail",
       "observations": [
-        "FAILED: Inventory page offers a Draft/Active status control"
+        "FAILED: No product could be created",
+        "FAILED: Publishing (status Active) makes it visible on /products: false",
+        "FAILED: Invalid submission returns the form with validation messages (HTTP 404)"
       ]
     },
     {
@@ -585,7 +589,11 @@
       "title": "LMR-56 AC1 only admins with CSRF can create/edit products",
       "status": "Fail",
       "observations": [
-        "FAILED: Product create route returned 404"
+        "OK: Customer GET /admin/products/create is refused (HTTP 302 to /login)",
+        "OK: Customer POST /admin/products/store is refused (HTTP 302)",
+        "FAILED: Admin POST with a forged CSRF token returns HTTP 404",
+        "OK: Refused requests created nothing (7 products before and after)",
+        "FAILED: Admin with a valid token creates the product: false"
       ]
     },
     {
@@ -593,7 +601,11 @@
       "title": "LMR-56 AC2 unique identifiers and non-negative values validated",
       "status": "Fail",
       "observations": [
-        "FAILED: Product edit route returned 404"
+        "FAILED: Baseline product created",
+        "FAILED: Duplicate slug rejected with a message",
+        "FAILED: Duplicate SKU rejected with a message",
+        "FAILED: Negative price and stock rejected with messages",
+        "OK: No product created by the rejected submissions (7 before, 7 after)"
       ]
     },
     {
@@ -601,7 +613,7 @@
       "title": "LMR-57 AC1 gallery uploads use MIME/size restrictions",
       "status": "Fail",
       "observations": [
-        "FAILED: Inventory page has a gallery upload control"
+        "FAILED: Product authoring is unavailable, so no gallery upload could be attempted"
       ]
     },
     {
@@ -609,7 +621,37 @@
       "title": "LMR-57 AC2 image ordering and removal persist",
       "status": "Fail",
       "observations": [
-        "FAILED: Inventory page has image ordering controls"
+        "FAILED: Product authoring is unavailable, so no image order can be set"
+      ]
+    },
+    {
+      "key": "LMR-74",
+      "title": "LMR-21 AC1 sort by newest and price through an allowlist",
+      "status": "Fail",
+      "observations": [
+        "FAILED: Price high-to-low order: 14, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13",
+        "FAILED: Price low-to-high order: 14, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13",
+        "FAILED: An unlisted sort value is ignored (falls back to newest, no SQL error)"
+      ]
+    },
+    {
+      "key": "LMR-75",
+      "title": "LMR-21 AC2 pagination keeps search/category/sort with stable order",
+      "status": "Fail",
+      "observations": [
+        "FAILED: Page 1 shows 14 of 14 matching products",
+        "FAILED: Page links keep the search and sort parameters",
+        "FAILED: Pages 1 and 2 together list all 14 once, in order"
+      ]
+    },
+    {
+      "key": "LMR-76",
+      "title": "LMR-21 AC3 empty and out-of-range pages handled with bounded queries",
+      "status": "Fail",
+      "observations": [
+        "FAILED: Out-of-range page shows the last page (14 items) with a notice",
+        "OK: Search with no matches shows the empty state",
+        "FAILED: Unfiltered catalog renders 16 products (page size bounded at 12)"
       ]
     },
     {
