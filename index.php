@@ -4,6 +4,9 @@ declare(strict_types=1);
 try {
     require __DIR__ . '/bootstrap.php';
     \App\Core\Session::start();
+    if (\App\Core\Session::get('user_id')) {
+        (new \App\Services\AuthService())->revalidateSession();
+    }
 // Initialize the routing table
 $router = new \App\Core\Router();
 
