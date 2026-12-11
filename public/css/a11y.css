@@ -1,0 +1,40 @@
+/*
+ * LMR-186: shared accessibility rules for the store pages.
+ * Loaded last in <head> so it applies over each page's inline styles.
+ */
+
+/* Bootstrap's .text-muted is dark grey (1.2:1 on the black theme). #A1A1AA gives about 7.5:1. */
+.text-muted {
+    color: #A1A1AA !important;
+}
+
+/* A visible focus indicator for every keyboard-focusable control. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible,
+.btn:focus-visible {
+    outline: 3px solid #FFFFFF !important;
+    outline-offset: 3px !important;
+}
+
+/* Icon-only header controls reach at least 32 x 32 px on phones. */
+[aria-label="Open Navigation Menu"],
+[aria-label="View Saved Items"] {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    min-height: 32px;
+}
+
+/* Radio buttons and checkboxes at least 24 x 24 px. */
+.form-check-input[type="radio"],
+.form-check-input[type="checkbox"] {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex-shrink: 0;
+}
