@@ -184,7 +184,7 @@
                 <!-- Interactive Variant Selector Form -->
                 <?php if (!empty($product['variants'])) { ?>
                     <div class="mb-4">
-                        <label class="form-label mb-2">SELECT VARIATION (SIZE / FINISH)</label>
+                        <label class="form-label mb-2" for="variantSelector">SELECT VARIATION (SIZE / FINISH)</label>
                         <select class="form-select form-select-gold" id="variantSelector" onchange="calculateVariantPrice()">
                             <?php foreach ($product['variants'] as $var) { ?>
                                 <option value="<?php echo htmlspecialchars((string)$var['variant_id']); ?>" data-price="<?php echo $var['price']; ?>">
