@@ -81,6 +81,7 @@
             border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
     </style>
+    <link rel="stylesheet" href="/public/css/a11y.css">
 </head>
 <body>
 

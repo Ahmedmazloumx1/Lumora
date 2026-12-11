@@ -122,6 +122,7 @@
             border-radius: 6px;
         }
     </style>
+    <link rel="stylesheet" href="/public/css/a11y.css">
 </head>
 <body>
 
