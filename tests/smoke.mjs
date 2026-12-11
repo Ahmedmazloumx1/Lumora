@@ -128,6 +128,13 @@ try {
   check((await guest.page('/wishlist')).includes('Lumora Sample Wall Art'), 'Wishlist displays saved product');
   check((await guest.post('/account/profile', { name: 'Customer <&>', contact: '01012345678', city: 'Cairo', address: 'Updated street' })).location === '/account', 'Profile updates');
   check((await guest.page('/account')).includes('Customer &lt;&amp;&gt;'), 'Profile text escapes HTML once');
+  for (const [field, label] of [['name', 'name'], ['city', 'city'], ['address', 'address']]) {
+    const blank = { name: 'Customer <&>', contact: '01012345678', city: 'Cairo', address: 'Updated street', [field]: '   ' };
+    check((await guest.post('/account/profile', blank)).location === '/account', `Whitespace-only ${label} redirects back to the profile`);
+    const account = await guest.page('/account');
+    check(account.includes('Name, city and address are required.'), `Whitespace-only ${label} shows required-field feedback`);
+    check(account.includes('Customer &lt;&amp;&gt;') && account.includes('Updated street') && account.includes('value="Cairo" selected'), `Whitespace-only ${label} leaves saved profile unchanged`);
+  }
   check((await guest.post('/custom-order', { brand: 'Test brand', model: 'Test model', art_style: 'Silhouette', art_size: 'Medium', custom_text: 'Custom <&>' })).location === '/custom-order/status', 'Custom order submits');
   check((await guest.page('/custom-order/status')).includes('Test brand'), 'Custom order status displays request');
   check((await guest.post('/checkout', { shipping_name: 'Test Customer', shipping_phone: '01012345678', shipping_city: 'Cairo', shipping_address: 'Test street' })).location === '/checkout/success', 'Checkout succeeds');
