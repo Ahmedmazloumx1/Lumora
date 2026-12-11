@@ -82,6 +82,12 @@ try {
   assert.ok(ready, 'Test server failed to start: ' + logs);
   const guest = new Client();
   for (const path of ['/', '/login', '/register', '/products', '/about', '/faq', '/policies', '/cart', '/public/css/style.css', '/public/img/placeholder.svg']) await guest.page(path);
+  for (const path of ['/login', '/register']) {
+    const html = await guest.page(path);
+    const labels = [...html.matchAll(/<label class="form-label[^"]*"( for="([^"]+)")?/g)];
+    check(labels.length > 0 && labels.every(m => m[2] && html.includes(`id="${m[2]}"`)), `${path} form labels point at their fields`);
+    check((html.match(/aria-label="Search catalog"/g) || []).length === 2 || !html.includes('headerSearchInput'), `${path} header search fields are labelled`);
+  }
   check((await guest.request('/missing')).status === 404, 'Unknown route returns 404');
   check((await guest.request('/product?slug=missing')).status === 404, 'Missing product returns 404');
   for (const path of ['/config/config.php', '/archive/legacy/reset_admin.php', '/database/schema.sql', '/.tools/php/php.ini', '/bootstrap.php', '/app/Core/Database.php']) {

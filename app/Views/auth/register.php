@@ -121,7 +121,7 @@
 
         <div class="card-body p-4 p-md-5">
             <?php if (!empty($error)) { ?>
-                <div class="alert alert-danger border-0 small text-center" style="background-color: rgba(239, 68, 68, 0.1); color: #f87171;">
+                <div role="alert" class="alert alert-danger border-0 small text-center" style="background-color: rgba(239, 68, 68, 0.1); color: #f87171;">
                     <i class="fa-solid fa-triangle-exclamation me-2"></i> <?php echo htmlspecialchars($error); ?>
                 </div>
             <?php } ?>
@@ -132,32 +132,32 @@
 
                 <!-- Full Name -->
                 <div class="mb-3">
-                    <label class="form-label">FULL NAME</label>
-                    <input type="text" class="form-control" name="name" required placeholder="Ahmed Ali" pattern="^[a-zA-Z\s]+$" title="Only characters are allowed.">
+                    <label class="form-label" for="auth-register-name">FULL NAME</label>
+                    <input id="auth-register-name" type="text" class="form-control" name="name" required placeholder="Ahmed Ali" pattern="^[a-zA-Z\s]+$" title="Only characters are allowed.">
                 </div>
 
                 <!-- Email address -->
                 <div class="mb-3">
-                    <label class="form-label">EMAIL ADDRESS</label>
-                    <input type="email" class="form-control" name="email" required placeholder="name@domain.com">
+                    <label class="form-label" for="auth-register-email">EMAIL ADDRESS</label>
+                    <input id="auth-register-email" type="email" class="form-control" name="email" required placeholder="name@domain.com">
                 </div>
 
                 <!-- Password -->
                 <div class="mb-3">
-                    <label class="form-label">PASSWORD (minimum 8 characters)</label>
-                    <input type="password" class="form-control" name="password" required placeholder="••••••••" pattern=".{8,}" title="Requires 8 characters minimum.">
+                    <label class="form-label" for="auth-register-password">PASSWORD (minimum 8 characters)</label>
+                    <input id="auth-register-password" type="password" class="form-control" name="password" required placeholder="••••••••" pattern=".{8,}" title="Requires 8 characters minimum.">
                 </div>
 
                 <!-- Local Egypt Phone Validation -->
                 <div class="mb-3">
-                    <label class="form-label">CONTACT NUMBER (Egyptian Mobile)</label>
-                    <input type="tel" class="form-control" name="contact" required placeholder="01012345678" pattern="^01[0125][0-9]{8}$" title="Requires standard 11 digit mobile number beginning with 010, 011, 012, or 015">
+                    <label class="form-label" for="auth-register-contact">CONTACT NUMBER (Egyptian Mobile)</label>
+                    <input id="auth-register-contact" type="tel" class="form-control" name="contact" required placeholder="01012345678" pattern="^01[0125][0-9]{8}$" title="Requires standard 11 digit mobile number beginning with 010, 011, 012, or 015">
                 </div>
 
                 <!-- Egyptian Governorates drop down selector -->
                 <div class="mb-3">
-                    <label class="form-label">GOVERNORATE</label>
-                    <select class="form-select" name="city" required>
+                    <label class="form-label" for="auth-register-city">GOVERNORATE</label>
+                    <select id="auth-register-city" class="form-select" name="city" required>
                         <option value="" disabled selected>Select your region</option>
                         <option value="Cairo">Cairo (القاهرة)</option>
                         <option value="Giza">Giza (الجيزة)</option>
@@ -186,8 +186,8 @@
 
                 <!-- Detailed Address -->
                 <div class="mb-4">
-                    <label class="form-label">DETAILED DELIVERY ADDRESS</label>
-                    <input type="text" class="form-control" name="address" required placeholder="Street Name, Building No, Apartment No.">
+                    <label class="form-label" for="auth-register-address">DETAILED DELIVERY ADDRESS</label>
+                    <input id="auth-register-address" type="text" class="form-control" name="address" required placeholder="Street Name, Building No, Apartment No.">
                 </div>
 
                 <button type="submit" id="submitBtn" class="btn btn-gold w-100 mb-3 d-flex align-items-center justify-content-center">
