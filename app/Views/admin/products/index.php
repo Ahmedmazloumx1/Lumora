@@ -203,7 +203,10 @@
 
             <!-- Complete Catalog Inventory Table Wrapper -->
             <div class="control-box">
-                <h4 class="text-white fw-bold mb-4" style="font-family: var(--font-headings); letter-spacing: 0.5px;"><i class="fa-solid fa-boxes-stacked text-warning me-2" style="color: var(--accent-gold) !important;"></i> INVENTORY RECORDS</h4>
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="text-white fw-bold mb-0" style="font-family: var(--font-headings); letter-spacing: 0.5px;"><i class="fa-solid fa-boxes-stacked text-warning me-2" style="color: var(--accent-gold) !important;"></i> INVENTORY RECORDS</h4>
+                    <a href="/admin/products/create" class="btn btn-gold"><i class="fa-solid fa-plus me-1"></i> NEW PRODUCT</a>
+                </div>
                 
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
@@ -213,6 +216,7 @@
                                 <th>Name</th>
                                 <th>Category</th>
                                 <th>Unit Price</th>
+                                <th>Status</th>
                                 <th>Stock Status</th>
                                 <th class="text-center">Operations</th>
                             </tr>
@@ -224,6 +228,7 @@
                                 <td class="text-white fw-bold"><?php echo htmlspecialchars($prod['name']); ?></td>
                                 <td><?php echo htmlspecialchars($prod['category_name']); ?></td>
                                 <td class="price-text font-monospace"><?php echo number_format((float)$prod['price'], 2); ?> EGP</td>
+                                <td><span class="badge <?php echo $prod['status'] === 'Active' ? 'bg-success' : 'bg-secondary'; ?>"><?php echo htmlspecialchars($prod['status']); ?></span></td>
                                 <td>
                                     <?php if ((int)$prod['stock_qty'] > 0) { ?>
                                         <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1.5 rounded-pill fw-bold" style="font-size: 0.75rem;">IN STOCK (<?php echo $prod['stock_qty']; ?>)</span>
@@ -232,6 +237,8 @@
                                     <?php } ?>
                                 </td>
                                 <td class="text-center">
+                                    <a href="/admin/products/edit?id=<?php echo (int)$prod['id']; ?>" class="btn btn-sm btn-outline-light px-2.5 me-1" title="Edit product and gallery"><i class="fa-solid fa-pen"></i></a>
+
                                     <!-- Dynamic Duplicator Form -->
                                     <form method="POST" action="/admin/products/duplicate" class="d-inline">
                                         <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(\App\Core\Session::get('csrf_token')); ?>">

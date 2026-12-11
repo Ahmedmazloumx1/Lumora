@@ -50,6 +50,13 @@ $router->post('/wishlist/toggle', 'App\Controllers\WishlistController@toggle');
 // Executive Admin Dashboard Routes
 $router->get('/admin', 'App\Controllers\Admin\DashboardController@index');
 $router->get('/admin/products', 'App\Controllers\Admin\ProductController@index');
+$router->get('/admin/products/create', 'App\Controllers\Admin\ProductController@create');
+$router->post('/admin/products/store', 'App\Controllers\Admin\ProductController@store');
+$router->get('/admin/products/edit', 'App\Controllers\Admin\ProductController@edit');
+$router->post('/admin/products/update', 'App\Controllers\Admin\ProductController@update');
+$router->post('/admin/products/gallery/upload', 'App\Controllers\Admin\ProductController@galleryUpload');
+$router->post('/admin/products/gallery/move', 'App\Controllers\Admin\ProductController@galleryMove');
+$router->post('/admin/products/gallery/remove', 'App\Controllers\Admin\ProductController@galleryRemove');
 $router->post('/admin/products/bulk-edit', 'App\Controllers\Admin\ProductController@bulkEdit');
 $router->post('/admin/products/duplicate', 'App\Controllers\Admin\ProductController@duplicate');
 $router->post('/admin/products/delete', 'App\Controllers\Admin\ProductController@delete');

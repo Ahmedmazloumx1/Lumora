@@ -46,6 +46,19 @@ switch ($argv[1] ?? '') {
     case 'category-id':
         echo $db->query("SELECT id FROM categories WHERE slug='test-collection'")->fetchColumn();
         break;
+    case 'product':
+        $stmt = $db->prepare('SELECT id, name, slug, sku, price, stock_qty, status FROM products WHERE slug = :slug');
+        $stmt->execute(['slug' => $argv[2] ?? '']);
+        echo json_encode($stmt->fetch() ?: null);
+        break;
+    case 'product-count':
+        echo $db->query('SELECT COUNT(*) FROM products')->fetchColumn();
+        break;
+    case 'gallery':
+        $stmt = $db->prepare('SELECT id, image_path FROM product_gallery WHERE product_id = :id ORDER BY display_order, id');
+        $stmt->execute(['id' => (int)($argv[2] ?? 0)]);
+        echo json_encode($stmt->fetchAll());
+        break;
     case 'duplicate-id':
         echo $db->query("SELECT id FROM products WHERE status='Draft' ORDER BY id DESC LIMIT 1")->fetchColumn();
         break;
