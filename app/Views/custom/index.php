@@ -46,7 +46,7 @@
             text-align: center;
         }
 
-        .configurator-header h2 {
+        .configurator-header h1 {
             font-family: var(--font-headings);
             letter-spacing: 1.5px;
             font-size: 2rem;
@@ -148,7 +148,7 @@
                 
                 <div class="configurator-card shadow">
                     <div class="configurator-header">
-                        <h2>BESPOKE ART CONFIGURATOR</h2>
+                        <h1>BESPOKE ART CONFIGURATOR</h1>
                     </div>
                     
                     <div class="card-body p-4 p-md-5">

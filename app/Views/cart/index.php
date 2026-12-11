@@ -126,9 +126,9 @@
     </header>
 
     <div class="container py-5 mt-5">
-        <h2 class="fw-bold mb-4" style="font-family: var(--font-headings); font-size: 2.25rem; letter-spacing: 0.5px;">
+        <h1 class="fw-bold mb-4" style="font-family: var(--font-headings); font-size: 2.25rem; letter-spacing: 0.5px;">
             <i class="fa fa-shopping-cart me-2" style="color: var(--accent-gold);"></i>YOUR BASKET
-        </h2>
+        </h1>
 
         <div class="cart-wrapper">
             <table class="table table-hover align-middle mb-0">
