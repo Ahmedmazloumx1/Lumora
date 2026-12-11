@@ -137,9 +137,9 @@
     </header>
 
     <div class="container py-5 mt-5">
-        <h2 class="fw-bold mb-4" style="font-family: var(--font-headings); font-size: 2.25rem; letter-spacing: 0.5px;">
+        <h1 class="fw-bold mb-4" style="font-family: var(--font-headings); font-size: 2.25rem; letter-spacing: 0.5px;">
             <i class="fa-solid fa-circle-user text-warning me-2" style="color: var(--accent-gold) !important;"></i>CLIENT ACCOUNT HUB
-        </h2>
+        </h1>
 
         <?php if (!empty($error)) { ?>
             <div role="alert" class="alert alert-danger border-0 small text-center mb-4" style="background-color: rgba(239, 68, 68, 0.1); color: #f87171;">
