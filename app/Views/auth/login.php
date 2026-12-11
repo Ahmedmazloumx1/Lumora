@@ -138,7 +138,7 @@
                 <!-- Email address -->
                 <div class="mb-3">
                     <label class="form-label" for="auth-login-email">EMAIL ADDRESS</label>
-                    <input id="auth-login-email" type="email" class="form-control" name="email" required placeholder="name@domain.com">
+                    <input id="auth-login-email" type="email" class="form-control" name="email" value="<?php echo htmlspecialchars($old['email'] ?? ''); ?>" required placeholder="name@domain.com">
                 </div>
 
                 <!-- Password -->
