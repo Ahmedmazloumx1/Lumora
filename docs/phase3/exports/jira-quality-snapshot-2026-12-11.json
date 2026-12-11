@@ -1,0 +1,20 @@
+{
+  "taken": "2026-12-11",
+  "source": "Jira LMR, JQL via REST",
+  "testCases": { "total": 119, "Pass": 67, "Fail": 20, "Active": 32,
+    "activeBlocked": "LMR-89-91, 105-107, 117-119, 141-146, 152-164, 173-176 (each has a blocked-reason comment)" },
+  "doneStories": { "total": 15, "wentToDoToDoneDirectly": 14, "passedThroughQaGate": ["LMR-38"],
+    "testCasesBehindDoneStories": 45, "executed": 45, "pass": 41, "fail": 4 },
+  "bugs": [
+    { "key": "LMR-50",  "severity": "Major",    "rootCause": "Data / concurrency",     "status": "Fixed",  "created": "2026-10-14", "pr": 10 },
+    { "key": "LMR-51",  "severity": "Critical", "rootCause": "Authorization / session","status": "Closed", "created": "2026-10-14", "pr": 9 },
+    { "key": "LMR-52",  "severity": "Critical", "rootCause": "Authorization / session","status": "Fixed",  "created": "2026-10-14", "pr": 11 },
+    { "key": "LMR-53",  "severity": "Major",    "rootCause": "Validation",             "status": "Fixed",  "created": "2026-10-14", "pr": 12 },
+    { "key": "LMR-183", "severity": "Minor",    "rootCause": "Validation",             "status": "Fixed",  "created": "2026-12-11", "pr": 13 },
+    { "key": "LMR-184", "severity": "Major",    "rootCause": "Process",                "status": "Fixed",  "created": "2026-12-11", "pr": 14 },
+    { "key": "LMR-185", "severity": "Major",    "rootCause": "Process",                "status": "Fixed",  "created": "2026-12-11", "pr": 16 },
+    { "key": "LMR-186", "severity": "Minor",    "rootCause": "Process",                "status": "Fixed",  "created": "2026-12-11", "pr": 17 },
+    { "key": "LMR-187", "severity": "Minor",    "rootCause": "Process",                "status": "Fixed",  "created": "2026-12-11", "pr": 18 },
+    { "key": "LMR-188", "severity": "Minor",    "rootCause": "Application logic",      "status": "Fixed",  "created": "2026-12-11", "pr": 19 }
+  ]
+}

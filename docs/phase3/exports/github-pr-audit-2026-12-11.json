@@ -1,0 +1,656 @@
+[
+ {
+  "number": 1,
+  "title": "LMR-41: Add executable SQA gate and review templates",
+  "author": "Ahmedmazloumx1",
+  "head": "feature/LMR-41-sqa-gate",
+  "base": "main",
+  "head_sha": "94b9fee9de1c0709ef5fc513ce62de8d6d265525",
+  "created_at": "2026-10-28T11:43:08Z",
+  "merged_at": "2026-11-18T18:44:07Z",
+  "merged_by": "abdelrahman-maher1",
+  "state": "closed",
+  "reviews": [
+   {
+    "reviewer": "abdelrahman-maher1",
+    "state": "APPROVED",
+    "commit": "94b9fee9de1c0709ef5fc513ce62de8d6d265525",
+    "at": "2026-11-18T18:43:09Z",
+    "has_body": true
+   }
+  ],
+  "checks_at_head": [
+   {
+    "name": "PHP JavaScript SQL and security",
+    "conclusion": "success"
+   }
+  ]
+ },
+ {
+  "number": 2,
+  "title": "LMR-45: Check the Jira key on pull requests",
+  "author": "Ahmedmazloumx1",
+  "head": "feature/LMR-45-pr-traceability",
+  "base": "main",
+  "head_sha": "388d90ecd961eed10104b21babb53a284de59847",
+  "created_at": "2026-11-18T19:23:30Z",
+  "merged_at": "2026-11-19T18:25:09Z",
+  "merged_by": "abdelrahman-maher1",
+  "state": "closed",
+  "reviews": [
+   {
+    "reviewer": "abdelrahman-maher1",
+    "state": "APPROVED",
+    "commit": "388d90ecd961eed10104b21babb53a284de59847",
+    "at": "2026-11-19T18:24:59Z",
+    "has_body": false
+   },
+   {
+    "reviewer": "abdelrahman-maher1",
+    "state": "APPROVED",
+    "commit": "388d90ecd961eed10104b21babb53a284de59847",
+    "at": "2026-11-19T18:25:42Z",
+    "has_body": false
+   }
+  ],
+  "checks_at_head": [
+   {
+    "name": "SonarCloud Code Analysis",
+    "conclusion": "success"
+   },
+   {
+    "name": "PHP JavaScript SQL and security",
+    "conclusion": "success"
+   },
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "success"
+   },
+   {
+    "name": "SonarQube Cloud quality gate",
+    "conclusion": "success"
+   }
+  ]
+ },
+ {
+  "number": 3,
+  "title": "LMR-54: Run the SQA gate for every pull request",
+  "author": "Ahmedmazloumx1",
+  "head": "feature/LMR-54-run-gate-on-all-prs",
+  "base": "main",
+  "head_sha": "8b7067cba085b5dcdaff0c4c26e81821790e3735",
+  "created_at": "2026-11-18T19:23:35Z",
+  "merged_at": "2026-12-01T23:21:49Z",
+  "merged_by": "abdelrahman-maher1",
+  "state": "closed",
+  "reviews": [
+   {
+    "reviewer": "abdelrahman-maher1",
+    "state": "APPROVED",
+    "commit": "8b7067cba085b5dcdaff0c4c26e81821790e3735",
+    "at": "2026-12-01T23:21:38Z",
+    "has_body": true
+   }
+  ],
+  "checks_at_head": [
+   {
+    "name": "SonarCloud Code Analysis",
+    "conclusion": "success"
+   },
+   {
+    "name": "PHP JavaScript SQL and security",
+    "conclusion": "success"
+   },
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "success"
+   },
+   {
+    "name": "SonarQube Cloud quality gate",
+    "conclusion": "success"
+   }
+  ]
+ },
+ {
+  "number": 4,
+  "title": "LMR-55: Publish a GitHub-hosted CI results summary",
+  "author": "Ahmedmazloumx1",
+  "head": "feature/LMR-55-ci-evidence",
+  "base": "main",
+  "head_sha": "dbdd0c9a5a319c373b60ecd5111b042436f63945",
+  "created_at": "2026-11-18T19:24:07Z",
+  "merged_at": "2026-11-19T18:29:16Z",
+  "merged_by": "abdelrahman-maher1",
+  "state": "closed",
+  "reviews": [
+   {
+    "reviewer": "abdelrahman-maher1",
+    "state": "APPROVED",
+    "commit": "dbdd0c9a5a319c373b60ecd5111b042436f63945",
+    "at": "2026-11-19T18:26:27Z",
+    "has_body": false
+   }
+  ],
+  "checks_at_head": [
+   {
+    "name": "SonarCloud Code Analysis",
+    "conclusion": "success"
+   },
+   {
+    "name": "PHP JavaScript SQL and security",
+    "conclusion": "success"
+   },
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "success"
+   },
+   {
+    "name": "SonarQube Cloud quality gate",
+    "conclusion": "success"
+   }
+  ]
+ },
+ {
+  "number": 5,
+  "title": "LMR-181: Show parser errors in CI syntax logs",
+  "author": "Ahmedmazloumx1",
+  "head": "feature/LMR-181-syntax-diagnostics",
+  "base": "main",
+  "head_sha": "ca053726b49c809119187c6618afa19d65321917",
+  "created_at": "2026-11-18T19:24:09Z",
+  "merged_at": "2026-12-01T23:40:27Z",
+  "merged_by": "nermeen-kamal1",
+  "state": "closed",
+  "reviews": [
+   {
+    "reviewer": "nermeen-kamal1",
+    "state": "APPROVED",
+    "commit": "ca053726b49c809119187c6618afa19d65321917",
+    "at": "2026-12-01T23:40:04Z",
+    "has_body": false
+   }
+  ],
+  "checks_at_head": [
+   {
+    "name": "SonarCloud Code Analysis",
+    "conclusion": "success"
+   },
+   {
+    "name": "PHP JavaScript SQL and security",
+    "conclusion": "success"
+   },
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "success"
+   },
+   {
+    "name": "SonarQube Cloud quality gate",
+    "conclusion": "success"
+   }
+  ]
+ },
+ {
+  "number": 6,
+  "title": "LMR-182: Add the SonarQube Cloud quality gate",
+  "author": "Ahmedmazloumx1",
+  "head": "feature/LMR-182-sonar-cloud",
+  "base": "main",
+  "head_sha": "810f086386d697a0a6be036b3e170a2741247954",
+  "created_at": "2026-11-18T19:24:45Z",
+  "merged_at": "2026-11-19T17:41:56Z",
+  "merged_by": "abdelrahman-maher1",
+  "state": "closed",
+  "reviews": [
+   {
+    "reviewer": "abdelrahman-maher1",
+    "state": "APPROVED",
+    "commit": "810f086386d697a0a6be036b3e170a2741247954",
+    "at": "2026-11-19T17:41:34Z",
+    "has_body": false
+   }
+  ],
+  "checks_at_head": [
+   {
+    "name": "SonarCloud Code Analysis",
+    "conclusion": "success"
+   },
+   {
+    "name": "SonarQube Cloud quality gate",
+    "conclusion": "success"
+   },
+   {
+    "name": "PHP JavaScript SQL and security",
+    "conclusion": "success"
+   }
+  ]
+ },
+ {
+  "number": 7,
+  "title": "Phase 2 gate proof: intentional syntax failure",
+  "author": "Ahmedmazloumx1",
+  "head": "test/phase2-gate-block-proof",
+  "base": "main",
+  "head_sha": "fff990ef4b8867f3e80b6547501dce36dd08431f",
+  "created_at": "2026-11-18T19:30:38Z",
+  "merged_at": null,
+  "merged_by": null,
+  "state": "closed",
+  "reviews": [],
+  "checks_at_head": [
+   {
+    "name": "SonarCloud Code Analysis",
+    "conclusion": "success"
+   },
+   {
+    "name": "PHP JavaScript SQL and security",
+    "conclusion": "failure"
+   }
+  ]
+ },
+ {
+  "number": 8,
+  "title": "Refactor AuthService to use database for login attempts",
+  "author": "nermeen-kamal1",
+  "head": "nermeen-kamal1-patch-1",
+  "base": "bugfix/LMR-51-login-throttle-persistence",
+  "head_sha": "47d372f7fd40cff1db3ce883ec5281ee03cdb71e",
+  "created_at": "2026-12-02T00:33:52Z",
+  "merged_at": null,
+  "merged_by": null,
+  "state": "closed",
+  "reviews": [],
+  "checks_at_head": [
+   {
+    "name": "SonarCloud Code Analysis",
+    "conclusion": "failure"
+   },
+   {
+    "name": "PHP JavaScript SQL and security",
+    "conclusion": "success"
+   },
+   {
+    "name": "SonarQube Cloud quality gate",
+    "conclusion": "failure"
+   },
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "failure"
+   }
+  ]
+ },
+ {
+  "number": 9,
+  "title": "LMR-51: Persist login throttle across fresh sessions",
+  "author": "nermeen-kamal1",
+  "head": "bugfix/LMR-51-login-throttle-persistence",
+  "base": "main",
+  "head_sha": "31d1e8a1f611ca2e57d2aeac0dd336853d2ec803",
+  "created_at": "2026-12-02T00:53:48Z",
+  "merged_at": "2026-12-02T01:15:44Z",
+  "merged_by": "abdelrahman-maher1",
+  "state": "closed",
+  "reviews": [
+   {
+    "reviewer": "abdelrahman-maher1",
+    "state": "APPROVED",
+    "commit": "31d1e8a1f611ca2e57d2aeac0dd336853d2ec803",
+    "at": "2026-12-02T01:15:33Z",
+    "has_body": true
+   }
+  ],
+  "checks_at_head": [
+   {
+    "name": "SonarCloud Code Analysis",
+    "conclusion": "success"
+   },
+   {
+    "name": "PHP JavaScript SQL and security",
+    "conclusion": "success"
+   },
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "success"
+   },
+   {
+    "name": "SonarQube Cloud quality gate",
+    "conclusion": "success"
+   }
+  ]
+ },
+ {
+  "number": 10,
+  "title": "LMR-50: Cap merged cart quantities and keep transactions atomic",
+  "author": "nermeen-kamal1",
+  "head": "bugfix/LMR-50-safe-cart-merge",
+  "base": "main",
+  "head_sha": "958b046ae92c3abdfb50cea2c0078572377138ff",
+  "created_at": "2026-12-03T01:01:36Z",
+  "merged_at": null,
+  "merged_by": null,
+  "state": "open",
+  "reviews": [
+   {
+    "reviewer": "abdelrahman-maher1",
+    "state": "COMMENTED",
+    "commit": "babac8bd3e6c9bdcf5cfbb067a688d45ea769ff4",
+    "at": "2026-12-03T01:04:19Z",
+    "has_body": true
+   },
+   {
+    "reviewer": "abdelrahman-maher1",
+    "state": "APPROVED",
+    "commit": "babac8bd3e6c9bdcf5cfbb067a688d45ea769ff4",
+    "at": "2026-12-03T01:04:36Z",
+    "has_body": true
+   },
+   {
+    "reviewer": "abdelrahman-maher1",
+    "state": "DISMISSED",
+    "commit": "babac8bd3e6c9bdcf5cfbb067a688d45ea769ff4",
+    "at": "2026-12-03T01:04:50Z",
+    "has_body": true
+   }
+  ],
+  "checks_at_head": [
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "success"
+   },
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "success"
+   },
+   {
+    "name": "SonarQube Cloud quality gate",
+    "conclusion": "failure"
+   },
+   {
+    "name": "PHP JavaScript SQL and security",
+    "conclusion": "success"
+   },
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "success"
+   }
+  ]
+ },
+ {
+  "number": 11,
+  "title": "LMR-52: Revoke sessions of deleted or suspended accounts",
+  "author": "abdelrahman-maher1",
+  "head": "bugfix/LMR-52-revoke-disabled-sessions",
+  "base": "main",
+  "head_sha": "c0f3b6d445709269054ecb8c52e6f4849eeccb4c",
+  "created_at": "2026-12-11T02:14:03Z",
+  "merged_at": null,
+  "merged_by": null,
+  "state": "open",
+  "reviews": [],
+  "checks_at_head": [
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "success"
+   },
+   {
+    "name": "PHP JavaScript SQL and security",
+    "conclusion": "success"
+   },
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "success"
+   },
+   {
+    "name": "SonarQube Cloud quality gate",
+    "conclusion": "failure"
+   }
+  ]
+ },
+ {
+  "number": 12,
+  "title": "LMR-53: Reject blank required shipping profile fields",
+  "author": "abdelrahman-maher1",
+  "head": "bugfix/LMR-53-required-profile-fields",
+  "base": "main",
+  "head_sha": "e20f754dbc0c58fed9ca5ee84c261e282fc017fa",
+  "created_at": "2026-12-11T02:14:34Z",
+  "merged_at": null,
+  "merged_by": null,
+  "state": "open",
+  "reviews": [],
+  "checks_at_head": [
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "success"
+   },
+   {
+    "name": "PHP JavaScript SQL and security",
+    "conclusion": "success"
+   },
+   {
+    "name": "SonarQube Cloud quality gate",
+    "conclusion": "failure"
+   },
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "success"
+   }
+  ]
+ },
+ {
+  "number": 13,
+  "title": "LMR-183: Reject whitespace-only category names",
+  "author": "abdelrahman-maher1",
+  "head": "bugfix/LMR-183-blank-category-name",
+  "base": "main",
+  "head_sha": "8fc1a5a69a493f59f919c693c8330be8af051789",
+  "created_at": "2026-12-11T02:15:21Z",
+  "merged_at": null,
+  "merged_by": null,
+  "state": "open",
+  "reviews": [],
+  "checks_at_head": [
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "success"
+   },
+   {
+    "name": "PHP JavaScript SQL and security",
+    "conclusion": "success"
+   },
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "success"
+   },
+   {
+    "name": "SonarQube Cloud quality gate",
+    "conclusion": "failure"
+   }
+  ]
+ },
+ {
+  "number": 14,
+  "title": "LMR-184: Add admin product create/edit and gallery management",
+  "author": "abdelrahman-maher1",
+  "head": "feature/LMR-184-product-authoring",
+  "base": "main",
+  "head_sha": "d996ec19cdd98fd7fd11fbf325cd4ae7e221987b",
+  "created_at": "2026-12-11T02:15:59Z",
+  "merged_at": null,
+  "merged_by": null,
+  "state": "open",
+  "reviews": [],
+  "checks_at_head": [
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "success"
+   },
+   {
+    "name": "SonarQube Cloud quality gate",
+    "conclusion": "failure"
+   },
+   {
+    "name": "PHP JavaScript SQL and security",
+    "conclusion": "success"
+   },
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "success"
+   }
+  ]
+ },
+ {
+  "number": 15,
+  "title": "LMR-21: Sort and paginate catalog results",
+  "author": "abdelrahman-maher1",
+  "head": "feature/LMR-21-sort-paginate",
+  "base": "main",
+  "head_sha": "d78330459841e2f49c6065309a67468dc4ad9ec1",
+  "created_at": "2026-12-11T02:16:40Z",
+  "merged_at": null,
+  "merged_by": null,
+  "state": "open",
+  "reviews": [],
+  "checks_at_head": [
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "success"
+   },
+   {
+    "name": "PHP JavaScript SQL and security",
+    "conclusion": "success"
+   },
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "success"
+   },
+   {
+    "name": "SonarQube Cloud quality gate",
+    "conclusion": "failure"
+   }
+  ]
+ },
+ {
+  "number": 16,
+  "title": "LMR-185: Keep cart controls visible on phone width",
+  "author": "abdelrahman-maher1",
+  "head": "bugfix/LMR-185-cart-phone-layout",
+  "base": "main",
+  "head_sha": "5f088f6272d528d745bc25bdc90492f086c04159",
+  "created_at": "2026-12-11T02:31:17Z",
+  "merged_at": null,
+  "merged_by": null,
+  "state": "open",
+  "reviews": [],
+  "checks_at_head": [
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "success"
+   },
+   {
+    "name": "PHP JavaScript SQL and security",
+    "conclusion": "success"
+   },
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "success"
+   },
+   {
+    "name": "SonarQube Cloud quality gate",
+    "conclusion": "failure"
+   }
+  ]
+ },
+ {
+  "number": 17,
+  "title": "LMR-186: Readable muted text, visible focus and larger targets on store pages",
+  "author": "abdelrahman-maher1",
+  "head": "bugfix/LMR-186-store-contrast-focus",
+  "base": "main",
+  "head_sha": "7050b97b0b93632e5ae2733748318516a23fd823",
+  "created_at": "2026-12-11T03:52:11Z",
+  "merged_at": null,
+  "merged_by": null,
+  "state": "open",
+  "reviews": [],
+  "checks_at_head": [
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "success"
+   },
+   {
+    "name": "PHP JavaScript SQL and security",
+    "conclusion": "success"
+   },
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "success"
+   },
+   {
+    "name": "SonarQube Cloud quality gate",
+    "conclusion": "failure"
+   }
+  ]
+ },
+ {
+  "number": 18,
+  "title": "LMR-187: Labelled form fields, announced messages and keyboard option cards",
+  "author": "abdelrahman-maher1",
+  "head": "bugfix/LMR-187-form-labels",
+  "base": "main",
+  "head_sha": "290175b6589290c695cca68db856d561efacc3ff",
+  "created_at": "2026-12-11T03:53:20Z",
+  "merged_at": null,
+  "merged_by": null,
+  "state": "open",
+  "reviews": [],
+  "checks_at_head": [
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "success"
+   },
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "success"
+   },
+   {
+    "name": "PHP JavaScript SQL and security",
+    "conclusion": "success"
+   },
+   {
+    "name": "SonarQube Cloud quality gate",
+    "conclusion": "failure"
+   }
+  ]
+ },
+ {
+  "number": 19,
+  "title": "LMR-188: Keep customer entries after a failed register or login",
+  "author": "abdelrahman-maher1",
+  "head": "bugfix/LMR-188-keep-form-entries",
+  "base": "main",
+  "head_sha": "b86b4514d0edbde75f6f40ad0bdc4150f7f19e8e",
+  "created_at": "2026-12-11T03:58:45Z",
+  "merged_at": null,
+  "merged_by": null,
+  "state": "open",
+  "reviews": [],
+  "checks_at_head": [
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "success"
+   },
+   {
+    "name": "PHP JavaScript SQL and security",
+    "conclusion": "success"
+   },
+   {
+    "name": "Jira key in branch and PR title",
+    "conclusion": "success"
+   },
+   {
+    "name": "SonarQube Cloud quality gate",
+    "conclusion": "failure"
+   }
+  ]
+ }
+]
