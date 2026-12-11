@@ -39,6 +39,48 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
 
+        /* LMR-185: on phones each cart row becomes a stacked card so every control stays visible */
+        @media (max-width: 575.98px) {
+            .cart-wrapper table,
+            .cart-wrapper tbody,
+            .cart-wrapper tr,
+            .cart-wrapper td {
+                display: block;
+                width: 100%;
+            }
+            .cart-wrapper thead {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip: rect(0 0 0 0);
+                white-space: nowrap;
+            }
+            .cart-wrapper tbody tr {
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+            .cart-wrapper .table td {
+                padding: 10px 16px;
+                border-bottom: 0 !important;
+                text-align: left !important;
+            }
+            .cart-wrapper td[data-label]::before {
+                content: attr(data-label);
+                display: block;
+                margin-bottom: 4px;
+                font-size: 0.75rem;
+                letter-spacing: 0.5px;
+                text-transform: uppercase;
+                color: var(--text-gray);
+            }
+            .cart-wrapper .cart-total-label {
+                font-size: 1.25rem !important;
+            }
+            .cart-wrapper .cart-checkout .btn {
+                width: 100%;
+            }
+        }
+
         .table {
             background-color: transparent !important;
             color: var(--text-white) !important;
@@ -162,8 +204,8 @@
                                 </div>
                             </div>
                         </td>
-                        <td class="price-text"><?php echo number_format((float)$item['unit_price'], 2); ?> EGP</td>
-                        <td>
+                        <td class="price-text" data-label="Price"><?php echo number_format((float)$item['unit_price'], 2); ?> EGP</td>
+                        <td data-label="Quantity">
                             <form method="POST" action="/cart/update" class="d-flex align-items-center gap-2">
                                 <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(\App\Core\Session::get('csrf_token')); ?>">
                                 <input type="hidden" name="item_id" value="<?php echo $item['item_id']; ?>">
@@ -171,8 +213,8 @@
                                 <button type="submit" class="btn btn-outline-light btn-sm">Update</button>
                             </form>
                         </td>
-                        <td class="subtotal-text" id="subtotal-<?php echo $item['item_id']; ?>"><?php echo number_format($sub, 2); ?> EGP</td>
-                        <td class="text-center">
+                        <td class="subtotal-text" data-label="Subtotal" id="subtotal-<?php echo $item['item_id']; ?>"><?php echo number_format($sub, 2); ?> EGP</td>
+                        <td class="text-center" data-label="Action">
                             <form method="POST" action="/cart/remove">
                                 <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(\App\Core\Session::get('csrf_token')); ?>">
                                 <input type="hidden" name="item_id" value="<?php echo $item['item_id']; ?>">
@@ -185,9 +227,9 @@
                     <?php } ?>
                     
                     <tr class="table-dark border-top">
-                        <td colspan="3" class="text-end fw-bold pe-4" style="font-size: 1.5rem; font-family: var(--font-headings); letter-spacing: 0.5px;">Total Invoice:</td>
+                        <td colspan="3" class="text-end fw-bold pe-4 cart-total-label" style="font-size: 1.5rem; font-family: var(--font-headings); letter-spacing: 0.5px;">Total Invoice:</td>
                         <td class="subtotal-text fs-4" id="grandTotal"><?php echo number_format($total, 2); ?> EGP</td>
-                        <td class="text-center">
+                        <td class="text-center cart-checkout">
                             <a href="/checkout" class="btn btn-gold">CHECKOUT</a>
                         </td>
                     </tr>

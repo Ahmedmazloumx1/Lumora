@@ -99,6 +99,7 @@ try {
   check((await guest.post('/cart/add', { product_id: fixtures.first, quantity: 2 })).location === '/cart', 'Guest can add product');
   const cart = await guest.page('/cart');
   const itemId = cart.match(/name="item_id" value="(\d+)"/)[1];
+  check(['Price', 'Quantity', 'Subtotal', 'Action'].every(label => cart.includes(`data-label="${label}"`)) && cart.includes('cart-checkout'), 'Cart rows carry phone layout labels and checkout cell');
   const other = new Client();
   await other.page('/login');
   await other.page('/cart');
