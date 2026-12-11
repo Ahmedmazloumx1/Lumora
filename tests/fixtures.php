@@ -52,6 +52,15 @@ switch ($argv[1] ?? '') {
     case 'customer-id':
         echo $db->query("SELECT id FROM users WHERE email='customer@example.test'")->fetchColumn();
         break;
+    case 'set-customer-status':
+        $status = ($argv[2] ?? '') === 'Suspended' ? 'Suspended' : 'Active';
+        $db->prepare("UPDATE users SET status = :status WHERE email = 'customer@example.test'")->execute(['status' => $status]);
+        echo $status;
+        break;
+    case 'demote-admin':
+        $db->exec("UPDATE users SET role_id = 2 WHERE email = 'admin@example.test'");
+        echo 'demoted';
+        break;
     case 'verify-statuses':
         if ($db->query('SELECT shipping_status FROM orders LIMIT 1')->fetchColumn() !== 'Shipped'
             || $db->query('SELECT payment_status FROM orders LIMIT 1')->fetchColumn() !== 'Paid'

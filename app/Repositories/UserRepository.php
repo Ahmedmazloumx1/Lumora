@@ -24,6 +24,16 @@ class UserRepository {
     }
 
     /**
+     * Find a non-deleted user by ID with the fields a session depends on
+     */
+    public function findSessionUser(int $id): ?array {
+        $stmt = $this->db->prepare("SELECT id, role_id, name, email, status FROM users WHERE id = :id AND deleted_at IS NULL LIMIT 1");
+        $stmt->execute(['id' => $id]);
+        $user = $stmt->fetch();
+        return $user ? $user : null;
+    }
+
+    /**
      * Create new user record and return insert ID
      */
     public function create(array $data): int {
