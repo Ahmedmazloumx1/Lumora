@@ -111,6 +111,7 @@
             color: var(--accent-gold-hover);
         }
     </style>
+    <link rel="stylesheet" href="/public/css/a11y.css">
 </head>
 <body>
 

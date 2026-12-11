@@ -111,6 +111,7 @@
             color: #dc2626;
         }
     </style>
+    <link rel="stylesheet" href="/public/css/a11y.css">
 </head>
 <body>
 

@@ -87,6 +87,11 @@ try {
   for (const path of ['/config/config.php', '/archive/legacy/reset_admin.php', '/database/schema.sql', '/.tools/php/php.ini', '/bootstrap.php', '/app/Core/Database.php']) {
     check((await guest.request(path)).status === 404, `${path} is not publicly accessible`);
   }
+  const a11yCss = await guest.page('/public/css/a11y.css');
+  check(a11yCss.includes('.text-muted') && a11yCss.includes(':focus-visible'), 'Shared accessibility stylesheet is served');
+  for (const path of ['/', '/login', '/register', '/products', '/about', '/faq', '/policies', '/cart']) {
+    check((await guest.page(path)).includes('href="/public/css/a11y.css"'), `${path} loads the accessibility stylesheet`);
+  }
   for (const path of ['/account', '/checkout', '/wishlist', '/custom-order', '/admin']) {
     check((await guest.request(path)).location === '/login', `${path} requires authentication`);
   }
