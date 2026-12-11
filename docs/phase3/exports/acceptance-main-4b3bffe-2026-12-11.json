@@ -1,0 +1,672 @@
+{
+  "commit": "4b3bffe",
+  "run_at": "2026-12-11T01:33:03.046Z",
+  "php": "8.0.30",
+  "server_restarts": 2,
+  "passed": 54,
+  "failed": 14,
+  "results": [
+    {
+      "key": "LMR-62",
+      "title": "LMR-17 AC1 homepage, collection links, local styles",
+      "status": "Pass",
+      "observations": [
+        "OK: GET / returned 200 without PHP errors",
+        "OK: Homepage has 5 collection links (/products?category=wall-art, /products?category=abstract, /products?category=led-signs, /products?category=keychains, /products?category=blueprints)",
+        "OK: Collection links returned 200, 200, 200, 200, 200",
+        "OK: Local stylesheet /public/css/style.css linked and returned 200"
+      ]
+    },
+    {
+      "key": "LMR-63",
+      "title": "LMR-17 AC2-AC3 navigation entry points and 404",
+      "status": "Pass",
+      "observations": [
+        "OK: Homepage/header link to /products, /login, /register, /custom-order",
+        "OK: Entry points respond /products=200, /login=200, /register=200",
+        "OK: Guest /custom-order redirects to /login (sign-in entry point)",
+        "OK: Unknown page returned 404 with the \"Page not found\" view"
+      ]
+    },
+    {
+      "key": "LMR-64",
+      "title": "LMR-17 AC3 missing pages show a useful 404",
+      "status": "Pass",
+      "observations": [
+        "OK: Unknown route: HTTP 404, styled 404 page, no PHP error",
+        "OK: Unknown product slug: HTTP 404, no PHP error"
+      ]
+    },
+    {
+      "key": "LMR-65",
+      "title": "LMR-18 AC1 only Active, non-deleted products listed",
+      "status": "Pass",
+      "observations": [
+        "OK: Active products are listed",
+        "OK: Draft product is not listed",
+        "OK: Soft-deleted product is not listed"
+      ]
+    },
+    {
+      "key": "LMR-66",
+      "title": "LMR-18 AC2-AC3 search by name/description, category filter, suggestions",
+      "status": "Pass",
+      "observations": [
+        "OK: Search \"Horizon\" matches the product name only",
+        "OK: Search \"ocean\" matches the product description",
+        "OK: Category slug \"abstract\" filters to its product",
+        "OK: Suggestions return name, slug and price: [{\"name\":\"Blue Horizon\",\"slug\":\"blue-horizon\",\"price\":\"650.00\"}]"
+      ]
+    },
+    {
+      "key": "LMR-67",
+      "title": "LMR-18 AC3 suggestions and empty state",
+      "status": "Pass",
+      "observations": [
+        "OK: Suggestions return the matching product",
+        "OK: No-match query returns an empty list",
+        "OK: Draft products are not suggested",
+        "OK: Catalog shows the \"No Artworks Found\" empty state"
+      ]
+    },
+    {
+      "key": "LMR-68",
+      "title": "LMR-19 AC1 product detail content",
+      "status": "Pass",
+      "observations": [
+        "OK: Name shown",
+        "OK: Category name shown",
+        "OK: Description shown",
+        "OK: Price 500.00 EGP shown",
+        "OK: Gallery placeholder image shown"
+      ]
+    },
+    {
+      "key": "LMR-69",
+      "title": "LMR-19 AC2-AC3 variant price/ID and 404 for unknown slugs",
+      "status": "Pass",
+      "observations": [
+        "OK: Variant option carries ID 1 and price 650.00",
+        "OK: Add-to-cart form submits variant_id",
+        "OK: Unknown slug returned 404"
+      ]
+    },
+    {
+      "key": "LMR-70",
+      "title": "LMR-19 AC3 unavailable or unknown slugs return 404",
+      "status": "Pass",
+      "observations": [
+        "OK: Draft product returned 404",
+        "OK: Deleted product returned 404",
+        "OK: Unknown slug returned 404"
+      ]
+    },
+    {
+      "key": "LMR-71",
+      "title": "LMR-20 AC1 sign-in required for wishlist",
+      "status": "Pass",
+      "observations": [
+        "OK: Guest GET /wishlist redirects to /login",
+        "OK: Guest toggle redirected (302 to /login)",
+        "OK: No wishlist rows created by guest"
+      ]
+    },
+    {
+      "key": "LMR-72",
+      "title": "LMR-20 AC2 CSRF-protected toggle affects only own favorites",
+      "status": "Pass",
+      "observations": [
+        "OK: Toggle without CSRF token returned 403",
+        "OK: Customer A adds the product",
+        "OK: Customer B adds then removes their own favorite",
+        "OK: Customer B's removal leaves Customer A's favorite in place"
+      ]
+    },
+    {
+      "key": "LMR-73",
+      "title": "LMR-20 AC3 inactive/deleted excluded, invalid IDs rejected",
+      "status": "Pass",
+      "observations": [
+        "OK: Draft product toggle returned 422",
+        "OK: Deleted product toggle returned 422",
+        "OK: Unknown product ID returned 422",
+        "OK: A saved favorite that was later deleted is hidden from the wishlist"
+      ]
+    },
+    {
+      "key": "LMR-77",
+      "title": "LMR-22 AC1 registration validation",
+      "status": "Pass",
+      "observations": [
+        "OK: blank name: redirected back to /register",
+        "OK: bad email: redirected back to /register",
+        "OK: bad mobile: redirected back to /register",
+        "OK: short password: redirected back to /register",
+        "OK: No invalid account was created",
+        "OK: Valid registrations succeed"
+      ]
+    },
+    {
+      "key": "LMR-79",
+      "title": "LMR-22 AC3 session/CSRF rotation; sign-out needs POST with CSRF",
+      "status": "Pass",
+      "observations": [
+        "OK: Session cookie changes at sign-in",
+        "OK: CSRF token changes at sign-in",
+        "OK: GET /logout returned 404",
+        "OK: POST /logout without CSRF returned 403; session kept",
+        "OK: POST /logout with CSRF signs out"
+      ]
+    },
+    {
+      "key": "LMR-80",
+      "title": "LMR-22 AC4 cooldown survives fresh sessions without revealing accounts",
+      "status": "Pass",
+      "observations": [
+        "OK: Correct password from a fresh session is refused during the cooldown",
+        "OK: Unknown and known e-mails get the same failure message"
+      ]
+    },
+    {
+      "key": "LMR-78",
+      "title": "LMR-22 AC2-AC5 combined sign-in security",
+      "status": "Fail",
+      "observations": [
+        "OK: Password with special characters \"<&\\\"\" signs in (redirect /)",
+        "OK: Session/CSRF rotation and cooldown verified in LMR-79 and LMR-80",
+        "FAILED: Suspended account's existing session still reached /account (HTTP 200)"
+      ]
+    },
+    {
+      "key": "LMR-81",
+      "title": "LMR-22 AC5 deleted/suspended accounts and role changes apply to live sessions",
+      "status": "Fail",
+      "observations": [
+        "FAILED: Suspended session: still served /account (HTTP 200)",
+        "FAILED: Deleted session: still served /account (HTTP 200)",
+        "FAILED: Demoted admin session: still served /admin (HTTP 200)"
+      ]
+    },
+    {
+      "key": "LMR-82",
+      "title": "LMR-23 AC1 profile updates are scoped and validate mobile",
+      "status": "Pass",
+      "observations": [
+        "OK: Invalid mobile rejected with feedback",
+        "OK: Valid change saved for the signed-in customer",
+        "OK: Injected user_id did not change another customer"
+      ]
+    },
+    {
+      "key": "LMR-84",
+      "title": "LMR-23 AC3 password change rules",
+      "status": "Pass",
+      "observations": [
+        "OK: Wrong current password rejected",
+        "OK: Mismatched confirmation rejected",
+        "OK: Short password rejected",
+        "OK: Blank fields rejected",
+        "OK: Valid change saved; new password signs in"
+      ]
+    },
+    {
+      "key": "LMR-85",
+      "title": "LMR-23 AC4 blank required profile fields rejected server-side",
+      "status": "Fail",
+      "observations": [
+        "FAILED: Whitespace-only name: saved value is \"   \"",
+        "FAILED: Whitespace-only city: saved value is \"   \"",
+        "FAILED: Whitespace-only address: saved value is \"   \""
+      ]
+    },
+    {
+      "key": "LMR-83",
+      "title": "LMR-23 AC2-AC4 escaping, password rules, blank fields",
+      "status": "Fail",
+      "observations": [
+        "OK: Profile name rendered HTML-escaped exactly once",
+        "OK: Password rules: LMR-84 Pass",
+        "FAILED: Blank required fields: LMR-85 Fail"
+      ]
+    },
+    {
+      "key": "LMR-92",
+      "title": "LMR-26 AC1 cart actions need CSRF and ownership",
+      "status": "Pass",
+      "observations": [
+        "OK: Add without CSRF returned 403",
+        "OK: Another visitor's update/remove returned 422/422",
+        "OK: Owner's item untouched (quantity 1)"
+      ]
+    },
+    {
+      "key": "LMR-93",
+      "title": "LMR-26 AC2 invalid variants, zero and over-stock rejected",
+      "status": "Pass",
+      "observations": [
+        "OK: Zero quantity returned 422",
+        "OK: Variant from another product returned 422",
+        "OK: Adding 21 of a 20-stock product returned 422",
+        "OK: Updating to 51 of a 50-stock product returned 422"
+      ]
+    },
+    {
+      "key": "LMR-94",
+      "title": "LMR-26 AC3 quantity persists, Update form returns to cart, removal is owner-only",
+      "status": "Pass",
+      "observations": [
+        "OK: Update form redirected to /cart",
+        "OK: Saved quantity is 4",
+        "OK: Owner removal deletes only that item"
+      ]
+    },
+    {
+      "key": "LMR-95",
+      "title": "LMR-27 AC1 guest cart found by pre-rotation session",
+      "status": "Pass",
+      "observations": [
+        "OK: Sign-in succeeded (/)",
+        "OK: 2 guest lines found and moved after session rotation"
+      ]
+    },
+    {
+      "key": "LMR-97",
+      "title": "LMR-27 AC3 product and variant identity retained",
+      "status": "Pass",
+      "observations": [
+        "OK: Variant line kept variant 1, quantity 2",
+        "OK: Plain product line kept with no variant"
+      ]
+    },
+    {
+      "key": "LMR-98",
+      "title": "LMR-27 AC4 merge cannot exceed limits or apply partially",
+      "status": "Fail",
+      "observations": [
+        "FAILED: Sign-in with 600+600 merge: HTTP 500, redirect undefined",
+        "OK: Merged quantity stored as 600 (limit 999)"
+      ]
+    },
+    {
+      "key": "LMR-96",
+      "title": "LMR-27 AC2-AC4 merge, guest cart removed, identity, limits",
+      "status": "Fail",
+      "observations": [
+        "OK: Guest cart removed after transfer",
+        "OK: Identity retained: LMR-97 Pass",
+        "FAILED: Limit policy: LMR-98 Fail"
+      ]
+    },
+    {
+      "key": "LMR-99",
+      "title": "LMR-28 AC1 checkout needs sign-in, items and valid delivery data",
+      "status": "Pass",
+      "observations": [
+        "OK: Guest checkout redirected to /login",
+        "OK: Empty cart redirected to /products",
+        "OK: Invalid mobile and blank address rejected; no order created"
+      ]
+    },
+    {
+      "key": "LMR-100",
+      "title": "LMR-28 AC2-AC3 shipping tiers 50/70/90 and order number",
+      "status": "Pass",
+      "observations": [
+        "OK: Cairo: shipping 50.00 (expected 50), total 1050.00, order LMR-20261211-A13A5A shown on confirmation",
+        "OK: Alexandria: shipping 70.00 (expected 70), total 570.00, order LMR-20261211-8185E7 shown on confirmation",
+        "OK: Aswan: shipping 90.00 (expected 90), total 590.00, order LMR-20261211-CA8CD8 shown on confirmation"
+      ]
+    },
+    {
+      "key": "LMR-101",
+      "title": "LMR-28 AC3 confirmation shows order number, tied to session",
+      "status": "Pass",
+      "observations": [
+        "OK: Order number shown on the confirmation page after each order",
+        "OK: Another session gets no confirmation (redirect /login)",
+        "OK: Confirmation is shown once per order (second visit redirects to /products)"
+      ]
+    },
+    {
+      "key": "LMR-102",
+      "title": "LMR-29 AC1 checkout re-reads current prices",
+      "status": "Pass",
+      "observations": [
+        "OK: Order line priced at 700.00 after the price changed from 650 to 700",
+        "OK: Cart and product rows are read with SELECT … FOR UPDATE (code inspection)"
+      ]
+    },
+    {
+      "key": "LMR-104",
+      "title": "LMR-29 AC3 insufficient stock rolls back the order",
+      "status": "Pass",
+      "observations": [
+        "OK: Checkout returned to /checkout",
+        "OK: Orders before/after: 4/4",
+        "OK: Stock unchanged (1) and cart kept (1 lines)"
+      ]
+    },
+    {
+      "key": "LMR-103",
+      "title": "LMR-29 AC2-AC3 order, stock and cart commit together; rollback on shortage",
+      "status": "Pass",
+      "observations": [
+        "OK: Order line qty 3, stock 20→17, cart lines left 0",
+        "OK: Rollback on shortage: LMR-104 Pass"
+      ]
+    },
+    {
+      "key": "LMR-86",
+      "title": "LMR-24 AC1 only own orders shown",
+      "status": "Pass",
+      "observations": [
+        "OK: Buyer sees all 5 of their orders",
+        "OK: Customer A sees none of the buyer's orders"
+      ]
+    },
+    {
+      "key": "LMR-87",
+      "title": "LMR-24 AC2-AC3 itemized orders and empty state",
+      "status": "Pass",
+      "observations": [
+        "OK: Order lines list product names",
+        "OK: Quantities shown",
+        "OK: Totals shown in EGP",
+        "OK: Fulfillment status shown (\"Order Received - Awaiting Review\")",
+        "OK: Customer without orders sees \"No orders recorded yet.\""
+      ]
+    },
+    {
+      "key": "LMR-88",
+      "title": "LMR-24 AC3 empty order history state",
+      "status": "Pass",
+      "observations": [
+        "OK: Empty state renders without errors"
+      ]
+    },
+    {
+      "key": "LMR-108",
+      "title": "LMR-31 AC1 request stores owner and specification",
+      "status": "Pass",
+      "observations": [
+        "OK: Submission redirected to /custom-order/status",
+        "OK: Stored row: user_id=2, brand=QA Brand, model=QA Model, style=Silhouette, size=Large, custom_text=Hello <b>"
+      ]
+    },
+    {
+      "key": "LMR-110",
+      "title": "LMR-31 AC3 customers see only their own requests",
+      "status": "Pass",
+      "observations": [
+        "OK: Customer A sees their request",
+        "OK: Customer B does not see Customer A's request"
+      ]
+    },
+    {
+      "key": "LMR-109",
+      "title": "LMR-31 AC2 uploads are MIME-checked, size-limited and renamed",
+      "status": "Pass",
+      "observations": [
+        "OK: Valid PNG stored under a random name (ee52a829fe6a3cfa9b08686a59afd90a.png)",
+        "OK: PHP content disguised as PNG rejected; no request saved",
+        "OK: Size limit of 5 MB enforced in UploadService (code inspection)"
+      ]
+    },
+    {
+      "key": "LMR-111",
+      "title": "LMR-32 AC1 only administrators open the review screen",
+      "status": "Pass",
+      "observations": [
+        "OK: Guest→/login, customer→/login, admin→200"
+      ]
+    },
+    {
+      "key": "LMR-113",
+      "title": "LMR-32 AC3 only Accepted/Rejected allowed, reflected to customer",
+      "status": "Pass",
+      "observations": [
+        "OK: Unsupported status ignored (status stayed Pending)",
+        "OK: Update without CSRF returned 403",
+        "OK: Accepted saved and shown to the customer as \"APPROVED - PREPARING RENDER\""
+      ]
+    },
+    {
+      "key": "LMR-112",
+      "title": "LMR-32 AC2-AC3 review details and reference links",
+      "status": "Pass",
+      "observations": [
+        "OK: Customer name and specification visible",
+        "OK: Uploaded reference ee52a829fe6a3cfa9b08686a59afd90a.png linked on the review screen",
+        "OK: Status rules: LMR-113 Pass"
+      ]
+    },
+    {
+      "key": "LMR-114",
+      "title": "LMR-33 AC1 allowed content keys update public pages",
+      "status": "Pass",
+      "observations": [
+        "OK: About page shows new text",
+        "OK: Policies page shows new terms",
+        "OK: Key outside the allow-list is not saved"
+      ]
+    },
+    {
+      "key": "LMR-116",
+      "title": "LMR-33 AC3 logo upload appears in the header",
+      "status": "Pass",
+      "observations": [
+        "OK: Logo 5830e2302f623098e81e3ab9f54c8560.png saved and shown in the storefront header"
+      ]
+    },
+    {
+      "key": "LMR-115",
+      "title": "LMR-33 AC2-AC3 FAQ arrays escaped once; logo",
+      "status": "Pass",
+      "observations": [
+        "OK: FAQ question and answer persist and render escaped once",
+        "OK: Logo upload: LMR-116 Pass"
+      ]
+    },
+    {
+      "key": "LMR-120",
+      "title": "LMR-35 AC1 create validates name and unique slug",
+      "status": "Fail",
+      "observations": [
+        "OK: Created with slug qa-prints",
+        "OK: Duplicate name/slug rejected",
+        "FAILED: Blank name rejected"
+      ]
+    },
+    {
+      "key": "LMR-122",
+      "title": "LMR-35 AC3 deleting a category moves products to the default",
+      "status": "Pass",
+      "observations": [
+        "OK: Category deleted; Blue Horizon now in category 1 (Wall Art)"
+      ]
+    },
+    {
+      "key": "LMR-121",
+      "title": "LMR-35 AC2-AC3 default category protected; reassignment",
+      "status": "Pass",
+      "observations": [
+        "OK: Default category (Wall Art) cannot be deleted",
+        "OK: Reassignment: LMR-122 Pass"
+      ]
+    },
+    {
+      "key": "LMR-123",
+      "title": "LMR-36 AC1 bulk price changes never go negative",
+      "status": "Pass",
+      "observations": [
+        "OK: Flat −999999 leaves minimum price 0",
+        "OK: Percentage −150% leaves minimum price 0"
+      ]
+    },
+    {
+      "key": "LMR-125",
+      "title": "LMR-36 AC3 soft deletion hides product but keeps order history",
+      "status": "Pass",
+      "observations": [
+        "OK: Hidden from catalog and detail (HTTP 404)",
+        "OK: 1 historical order line(s) kept and still shown in order history"
+      ]
+    },
+    {
+      "key": "LMR-124",
+      "title": "LMR-36 AC2-AC3 duplicates are Drafts with unique slug/SKU",
+      "status": "Pass",
+      "observations": [
+        "OK: 2 duplicates created as Draft",
+        "OK: Unique slugs/SKUs: lumora-sample-wall-art-6b1b52be4d39c/LMR-DEMO-001-e3e4ac27, lumora-sample-wall-art-6b1b52be59f65/LMR-DEMO-001-f3127655",
+        "OK: Soft deletion: LMR-125 Pass"
+      ]
+    },
+    {
+      "key": "LMR-126",
+      "title": "LMR-37 AC1 admin routes reject guests and customers",
+      "status": "Pass",
+      "observations": [
+        "OK: /admin: guest→/login, customer→/login",
+        "OK: /admin/products: guest→/login, customer→/login",
+        "OK: /admin/orders: guest→/login, customer→/login",
+        "OK: /admin/users: guest→/login, customer→/login",
+        "OK: /admin/categories: guest→/login, customer→/login",
+        "OK: /admin/custom-orders: guest→/login, customer→/login",
+        "OK: /admin/content: guest→/login, customer→/login"
+      ]
+    },
+    {
+      "key": "LMR-128",
+      "title": "LMR-37 AC3 customer deletion is soft; order history stays visible to admins",
+      "status": "Pass",
+      "observations": [
+        "OK: User row kept with deleted_at set",
+        "OK: Order #ORDER-1, its items and the customer e-mail still listed for administrators"
+      ]
+    },
+    {
+      "key": "LMR-127",
+      "title": "LMR-37 AC2-AC3 only supported order statuses; soft deletion",
+      "status": "Pass",
+      "observations": [
+        "OK: Supported statuses saved",
+        "OK: Unsupported statuses ignored",
+        "OK: Soft deletion with history: LMR-128 Pass"
+      ]
+    },
+    {
+      "key": "LMR-129",
+      "title": "LMR-38 AC1 admin product create/edit forms",
+      "status": "Fail",
+      "observations": [
+        "FAILED: Create form: GET /admin/products/create returned 404; inventory page has no product form",
+        "FAILED: Edit form: GET /admin/products/edit returned 404"
+      ]
+    },
+    {
+      "key": "LMR-130",
+      "title": "LMR-38 AC2 gallery upload, reorder and removal",
+      "status": "Fail",
+      "observations": [
+        "FAILED: Inventory page offers gallery upload/reorder/removal controls"
+      ]
+    },
+    {
+      "key": "LMR-131",
+      "title": "LMR-38 AC3 draft/publish changes and validation feedback",
+      "status": "Fail",
+      "observations": [
+        "FAILED: Inventory page offers a Draft/Active status control"
+      ]
+    },
+    {
+      "key": "LMR-169",
+      "title": "LMR-56 AC1 only admins with CSRF can create/edit products",
+      "status": "Fail",
+      "observations": [
+        "FAILED: Product create route returned 404"
+      ]
+    },
+    {
+      "key": "LMR-170",
+      "title": "LMR-56 AC2 unique identifiers and non-negative values validated",
+      "status": "Fail",
+      "observations": [
+        "FAILED: Product edit route returned 404"
+      ]
+    },
+    {
+      "key": "LMR-171",
+      "title": "LMR-57 AC1 gallery uploads use MIME/size restrictions",
+      "status": "Fail",
+      "observations": [
+        "FAILED: Inventory page has a gallery upload control"
+      ]
+    },
+    {
+      "key": "LMR-172",
+      "title": "LMR-57 AC2 image ordering and removal persist",
+      "status": "Fail",
+      "observations": [
+        "FAILED: Inventory page has image ordering controls"
+      ]
+    },
+    {
+      "key": "LMR-132",
+      "title": "LMR-39 AC1 autoloading and view paths",
+      "status": "Pass",
+      "observations": [
+        "OK: 15/15 public and admin views resolve through the autoloader without errors"
+      ]
+    },
+    {
+      "key": "LMR-133",
+      "title": "LMR-39 AC2 schema initializes a new database",
+      "status": "Pass",
+      "observations": [
+        "OK: Fresh database created with 16 tables",
+        "OK: Setup script contains a legacy-schema guard"
+      ]
+    },
+    {
+      "key": "LMR-134",
+      "title": "LMR-39 AC3 credentials private and excluded from Git/public access",
+      "status": "Pass",
+      "observations": [
+        "OK: /config/local.php → HTTP 404",
+        "OK: /config/config.php → HTTP 404",
+        "OK: /storage/logs/error.log → HTTP 404",
+        "OK: /database/schema.sql → HTTP 404",
+        "OK: /.env → HTTP 404",
+        "OK: /.git/config → HTTP 404",
+        "OK: .gitignore excludes config/local.php and storage"
+      ]
+    },
+    {
+      "key": "LMR-135",
+      "title": "LMR-40 AC1 PHP files pass syntax verification",
+      "status": "Pass",
+      "observations": [
+        "OK: Syntax verified: 68 PHP and 3 JavaScript files. Credential patterns checked; this is not a complete vulnerability audit."
+      ]
+    },
+    {
+      "key": "LMR-136",
+      "title": "LMR-40 AC2 stored baseline of smoke checks",
+      "status": "Pass",
+      "observations": [
+        "OK: docs/smoke-results.txt records 195 passing checks"
+      ]
+    },
+    {
+      "key": "LMR-137",
+      "title": "LMR-40 AC3 disposable database and test uploads removed",
+      "status": "Pass",
+      "observations": [
+        "OK: Smoke suite uses a lumora_test_<random> database and drops it in cleanup",
+        "OK: Smoke suite deletes uploaded test images"
+      ]
+    }
+  ]
+}
