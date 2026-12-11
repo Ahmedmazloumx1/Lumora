@@ -44,15 +44,31 @@ try {
         'password' => $password,
         'contact' => '01012345678',
     ]);
+    if (!$reg['success']) {
+        throw new RuntimeException('Expected registration to succeed.');
+    }
     $userId = (int)$reg['user']['id'];
 
     for ($i = 0; $i < 5; $i++) {
-        $auth->authenticate($email, $wrongPassword);
+        $fail = $auth->authenticate($email, $wrongPassword);
+        if ($fail['success']) {
+            throw new RuntimeException('Expected wrong password to fail.');
+        }
     }
-    $auth->authenticate($email, $password);
+
+    $freshAuth = new \App\Services\AuthService();
+    $locked = $freshAuth->authenticate($email, $password);
+    if ($locked['success'] || !str_contains($locked['error'], '5 minutes')) {
+        throw new RuntimeException('Expected fresh instance/session to remain locked.');
+    }
+
     $pdo->prepare('UPDATE login_attempts SET locked_until = :past WHERE email = :email')
         ->execute(['past' => time() - 10, 'email' => $email]);
-    $auth->authenticate($email, $password);
+
+    $unlocked = $freshAuth->authenticate($email, $password);
+    if (!$unlocked['success']) {
+        throw new RuntimeException('Expected expired lock to reset and authenticate.');
+    }
 
     $pdo->exec("INSERT INTO products (category_id, name, slug, price, stock_qty, status) VALUES (1, 'Bulk Art', 'bulk-art', 100, 2000, 'Active')");
     $bulkId = (int)$pdo->lastInsertId();
@@ -71,6 +87,10 @@ try {
     $cartService->syncGuestCartToUser('guest-sess', $userId);
     if ((\App\Core\Session::get('flash_error') ?? '') === '') {
         throw new RuntimeException('Expected overflow feedback in session.');
+    }
+    $merged = (int)$pdo->query("SELECT ci.quantity FROM cart_items ci JOIN carts c ON c.id = ci.cart_id WHERE c.user_id = {$userId} AND ci.product_id = {$bulkId}")->fetchColumn();
+    if ($merged !== 999) {
+        throw new RuntimeException("Expected merged quantity to be capped at 999, got {$merged}.");
     }
 
     $pdo->exec("UPDATE products SET stock_qty = 0 WHERE id = {$bulkId}");
