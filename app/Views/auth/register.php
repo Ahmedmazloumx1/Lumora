@@ -133,13 +133,13 @@
                 <!-- Full Name -->
                 <div class="mb-3">
                     <label class="form-label" for="auth-register-name">FULL NAME</label>
-                    <input id="auth-register-name" type="text" class="form-control" name="name" required placeholder="Ahmed Ali" pattern="^[a-zA-Z\s]+$" title="Only characters are allowed.">
+                    <input id="auth-register-name" type="text" class="form-control" name="name" value="<?php echo htmlspecialchars($old['name'] ?? ''); ?>" required placeholder="Ahmed Ali" pattern="^[a-zA-Z\s]+$" title="Only characters are allowed.">
                 </div>
 
                 <!-- Email address -->
                 <div class="mb-3">
                     <label class="form-label" for="auth-register-email">EMAIL ADDRESS</label>
-                    <input id="auth-register-email" type="email" class="form-control" name="email" required placeholder="name@domain.com">
+                    <input id="auth-register-email" type="email" class="form-control" name="email" value="<?php echo htmlspecialchars($old['email'] ?? ''); ?>" required placeholder="name@domain.com">
                 </div>
 
                 <!-- Password -->
@@ -151,43 +151,43 @@
                 <!-- Local Egypt Phone Validation -->
                 <div class="mb-3">
                     <label class="form-label" for="auth-register-contact">CONTACT NUMBER (Egyptian Mobile)</label>
-                    <input id="auth-register-contact" type="tel" class="form-control" name="contact" required placeholder="01012345678" pattern="^01[0125][0-9]{8}$" title="Requires standard 11 digit mobile number beginning with 010, 011, 012, or 015">
+                    <input id="auth-register-contact" type="tel" class="form-control" name="contact" value="<?php echo htmlspecialchars($old['contact'] ?? ''); ?>" required placeholder="01012345678" pattern="^01[0125][0-9]{8}$" title="Requires standard 11 digit mobile number beginning with 010, 011, 012, or 015">
                 </div>
 
                 <!-- Egyptian Governorates drop down selector -->
                 <div class="mb-3">
                     <label class="form-label" for="auth-register-city">GOVERNORATE</label>
                     <select id="auth-register-city" class="form-select" name="city" required>
-                        <option value="" disabled selected>Select your region</option>
-                        <option value="Cairo">Cairo (القاهرة)</option>
-                        <option value="Giza">Giza (الجيزة)</option>
-                        <option value="Alexandria">Alexandria (الإسكندرية)</option>
-                        <option value="Qalyubia">Qalyubia (القليوبية)</option>
-                        <option value="Dakahlia">Dakahlia (الدقهلية)</option>
-                        <option value="Sharqia">Sharqia (الشرقية)</option>
-                        <option value="Gharbia">Gharbia (الغربية)</option>
-                        <option value="Monufia">Monufia (المنوفية)</option>
-                        <option value="Beheira">Beheira (البحيرة)</option>
-                        <option value="Kafr El Sheikh">Kafr El Sheikh (كفر الشيخ)</option>
-                        <option value="Damietta">Damietta (دمياط)</option>
-                        <option value="Port Said">Port Said (بورسعيد)</option>
-                        <option value="Ismailia">Ismailia (الإسماعيلية)</option>
-                        <option value="Suez">Suez (السويس)</option>
-                        <option value="Fayoum">Fayoum (الفيوم)</option>
-                        <option value="Beni Suef">Beni Suef (بني سويف)</option>
-                        <option value="Minya">Minya (المنيا)</option>
-                        <option value="Asyut">Asyut (أسيوط)</option>
-                        <option value="Sohag">Sohag (سوهاج)</option>
-                        <option value="Qena">Qena (قنا)</option>
-                        <option value="Luxor">Luxor (الأقصر)</option>
-                        <option value="Aswan">Aswan (أسوان)</option>
+                        <option value="" disabled<?php echo empty($old['city']) ? ' selected' : ''; ?>>Select your region</option>
+                        <option value="Cairo"<?php echo ($old['city'] ?? '') === 'Cairo' ? ' selected' : ''; ?>>Cairo (القاهرة)</option>
+                        <option value="Giza"<?php echo ($old['city'] ?? '') === 'Giza' ? ' selected' : ''; ?>>Giza (الجيزة)</option>
+                        <option value="Alexandria"<?php echo ($old['city'] ?? '') === 'Alexandria' ? ' selected' : ''; ?>>Alexandria (الإسكندرية)</option>
+                        <option value="Qalyubia"<?php echo ($old['city'] ?? '') === 'Qalyubia' ? ' selected' : ''; ?>>Qalyubia (القليوبية)</option>
+                        <option value="Dakahlia"<?php echo ($old['city'] ?? '') === 'Dakahlia' ? ' selected' : ''; ?>>Dakahlia (الدقهلية)</option>
+                        <option value="Sharqia"<?php echo ($old['city'] ?? '') === 'Sharqia' ? ' selected' : ''; ?>>Sharqia (الشرقية)</option>
+                        <option value="Gharbia"<?php echo ($old['city'] ?? '') === 'Gharbia' ? ' selected' : ''; ?>>Gharbia (الغربية)</option>
+                        <option value="Monufia"<?php echo ($old['city'] ?? '') === 'Monufia' ? ' selected' : ''; ?>>Monufia (المنوفية)</option>
+                        <option value="Beheira"<?php echo ($old['city'] ?? '') === 'Beheira' ? ' selected' : ''; ?>>Beheira (البحيرة)</option>
+                        <option value="Kafr El Sheikh"<?php echo ($old['city'] ?? '') === 'Kafr El Sheikh' ? ' selected' : ''; ?>>Kafr El Sheikh (كفر الشيخ)</option>
+                        <option value="Damietta"<?php echo ($old['city'] ?? '') === 'Damietta' ? ' selected' : ''; ?>>Damietta (دمياط)</option>
+                        <option value="Port Said"<?php echo ($old['city'] ?? '') === 'Port Said' ? ' selected' : ''; ?>>Port Said (بورسعيد)</option>
+                        <option value="Ismailia"<?php echo ($old['city'] ?? '') === 'Ismailia' ? ' selected' : ''; ?>>Ismailia (الإسماعيلية)</option>
+                        <option value="Suez"<?php echo ($old['city'] ?? '') === 'Suez' ? ' selected' : ''; ?>>Suez (السويس)</option>
+                        <option value="Fayoum"<?php echo ($old['city'] ?? '') === 'Fayoum' ? ' selected' : ''; ?>>Fayoum (الفيوم)</option>
+                        <option value="Beni Suef"<?php echo ($old['city'] ?? '') === 'Beni Suef' ? ' selected' : ''; ?>>Beni Suef (بني سويف)</option>
+                        <option value="Minya"<?php echo ($old['city'] ?? '') === 'Minya' ? ' selected' : ''; ?>>Minya (المنيا)</option>
+                        <option value="Asyut"<?php echo ($old['city'] ?? '') === 'Asyut' ? ' selected' : ''; ?>>Asyut (أسيوط)</option>
+                        <option value="Sohag"<?php echo ($old['city'] ?? '') === 'Sohag' ? ' selected' : ''; ?>>Sohag (سوهاج)</option>
+                        <option value="Qena"<?php echo ($old['city'] ?? '') === 'Qena' ? ' selected' : ''; ?>>Qena (قنا)</option>
+                        <option value="Luxor"<?php echo ($old['city'] ?? '') === 'Luxor' ? ' selected' : ''; ?>>Luxor (الأقصر)</option>
+                        <option value="Aswan"<?php echo ($old['city'] ?? '') === 'Aswan' ? ' selected' : ''; ?>>Aswan (أسوان)</option>
                     </select>
                 </div>
 
                 <!-- Detailed Address -->
                 <div class="mb-4">
                     <label class="form-label" for="auth-register-address">DETAILED DELIVERY ADDRESS</label>
-                    <input id="auth-register-address" type="text" class="form-control" name="address" required placeholder="Street Name, Building No, Apartment No.">
+                    <input id="auth-register-address" type="text" class="form-control" name="address" value="<?php echo htmlspecialchars($old['address'] ?? ''); ?>" required placeholder="Street Name, Building No, Apartment No.">
                 </div>
 
                 <button type="submit" id="submitBtn" class="btn btn-gold w-100 mb-3 d-flex align-items-center justify-content-center">

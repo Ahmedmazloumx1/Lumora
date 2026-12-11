@@ -24,10 +24,12 @@ class AuthController extends Controller {
         }
         $this->render('auth/login', [
             'error' => Session::get('flash_error'),
-            'success' => Session::get('flash_success')
+            'success' => Session::get('flash_success'),
+            'old' => Session::get('old_input') ?? []
         ]);
         Session::remove('flash_error');
         Session::remove('flash_success');
+        Session::remove('old_input');
     }
 
     public function login(): void {
@@ -42,6 +44,7 @@ class AuthController extends Controller {
 
         if (!$result['success']) {
             Session::set('flash_error', $result['error']);
+            Session::set('old_input', ['email' => (string)($input['email'] ?? '')]);
             header('Location: /login');
             exit();
         }
@@ -69,8 +72,12 @@ class AuthController extends Controller {
             header('Location: /');
             exit();
         }
-        $this->render('auth/register', ['error' => Session::get('flash_error')]);
+        $this->render('auth/register', [
+            'error' => Session::get('flash_error'),
+            'old' => Session::get('old_input') ?? []
+        ]);
         Session::remove('flash_error');
+        Session::remove('old_input');
     }
 
     public function register(): void {
@@ -81,10 +88,16 @@ class AuthController extends Controller {
         }
 
         $input = $this->request->getBody();
+        // Kept for one render after a failure so the customer only corrects the wrong field. Never the password.
+        $old = [];
+        foreach (['name', 'email', 'contact', 'city', 'address'] as $field) {
+            $old[$field] = (string)($input[$field] ?? '');
+        }
 
         // Server-Side Input Validation
         if (strlen($input['password'] ?? '') < 8) {
             Session::set('flash_error', 'Password must be at least 8 characters long.');
+            Session::set('old_input', $old);
             header('Location: /register');
             exit();
         }
@@ -93,6 +106,7 @@ class AuthController extends Controller {
 
         if (!$result['success']) {
             Session::set('flash_error', $result['error']);
+            Session::set('old_input', $old);
             header('Location: /register');
             exit();
         }

@@ -121,6 +121,11 @@ try {
   check((await other.post('/cart/remove', { item_id: variantItem })).location === '/cart', 'Owner can remove cart item');
   check(!(await other.page('/cart')).includes('Lumora Sample Wall Art'), 'Removed product leaves cart');
   check((await guest.post('/register', { name: 'Test', email: 'bad-email', password: 'validpassword', contact: '01012345678' })).location === '/register', 'Malformed email registration rejected');
+  const keptRegister = await guest.page('/register');
+  check(keptRegister.includes('value="Test"') && keptRegister.includes('value="bad-email"') && keptRegister.includes('value="01012345678"') && !keptRegister.includes('validpassword'), 'Failed registration keeps entered values but never the password');
+  check(!(await guest.page('/register')).includes('value="bad-email"'), 'Kept registration values are shown only once');
+  check((await guest.post('/login', { email: 'nobody@example.test', password: 'not-the-password' })).location === '/login', 'Unknown account login rejected');
+  check((await guest.page('/login')).includes('value="nobody@example.test"'), 'Failed login keeps the entered email');
   const oldCookie = guest.cookie;
   await guest.page('/register');
   const password = 'Test <&" password 123';
