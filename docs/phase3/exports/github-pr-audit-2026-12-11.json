@@ -1,0 +1,346 @@
+[
+  {
+    "number": 1,
+    "title": "LMR-41: Add executable SQA gate and review templates",
+    "author": "Ahmedmazloumx1",
+    "head": "feature/LMR-41-sqa-gate",
+    "base": "main",
+    "head_sha": "94b9fee9de1c0709ef5fc513ce62de8d6d265525",
+    "created_at": "2026-10-28T11:43:08Z",
+    "merged_at": "2026-11-18T18:44:07Z",
+    "merged_by": "abdelrahman-maher1",
+    "state": "closed",
+    "reviews": [
+      {
+        "reviewer": "abdelrahman-maher1",
+        "state": "APPROVED",
+        "commit": "94b9fee9de1c0709ef5fc513ce62de8d6d265525",
+        "at": "2026-11-18T18:43:09Z",
+        "has_body": true
+      }
+    ],
+    "checks_at_head": [
+      {
+        "name": "PHP JavaScript SQL and security",
+        "conclusion": "success"
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "title": "LMR-45: Check the Jira key on pull requests",
+    "author": "Ahmedmazloumx1",
+    "head": "feature/LMR-45-pr-traceability",
+    "base": "main",
+    "head_sha": "388d90ecd961eed10104b21babb53a284de59847",
+    "created_at": "2026-11-18T19:23:30Z",
+    "merged_at": "2026-11-19T18:25:09Z",
+    "merged_by": "abdelrahman-maher1",
+    "state": "closed",
+    "reviews": [
+      {
+        "reviewer": "abdelrahman-maher1",
+        "state": "APPROVED",
+        "commit": "388d90ecd961eed10104b21babb53a284de59847",
+        "at": "2026-11-19T18:24:59Z",
+        "has_body": false
+      },
+      {
+        "reviewer": "abdelrahman-maher1",
+        "state": "APPROVED",
+        "commit": "388d90ecd961eed10104b21babb53a284de59847",
+        "at": "2026-11-19T18:25:42Z",
+        "has_body": false
+      }
+    ],
+    "checks_at_head": [
+      {
+        "name": "SonarCloud Code Analysis",
+        "conclusion": "success"
+      },
+      {
+        "name": "PHP JavaScript SQL and security",
+        "conclusion": "success"
+      },
+      {
+        "name": "Jira key in branch and PR title",
+        "conclusion": "success"
+      },
+      {
+        "name": "SonarQube Cloud quality gate",
+        "conclusion": "success"
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "title": "LMR-54: Run the SQA gate for every pull request",
+    "author": "Ahmedmazloumx1",
+    "head": "feature/LMR-54-run-gate-on-all-prs",
+    "base": "main",
+    "head_sha": "8b7067cba085b5dcdaff0c4c26e81821790e3735",
+    "created_at": "2026-11-18T19:23:35Z",
+    "merged_at": "2026-12-01T23:21:49Z",
+    "merged_by": "abdelrahman-maher1",
+    "state": "closed",
+    "reviews": [
+      {
+        "reviewer": "abdelrahman-maher1",
+        "state": "APPROVED",
+        "commit": "8b7067cba085b5dcdaff0c4c26e81821790e3735",
+        "at": "2026-12-01T23:21:38Z",
+        "has_body": true
+      }
+    ],
+    "checks_at_head": [
+      {
+        "name": "SonarCloud Code Analysis",
+        "conclusion": "success"
+      },
+      {
+        "name": "PHP JavaScript SQL and security",
+        "conclusion": "success"
+      },
+      {
+        "name": "Jira key in branch and PR title",
+        "conclusion": "success"
+      },
+      {
+        "name": "SonarQube Cloud quality gate",
+        "conclusion": "success"
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "title": "LMR-55: Publish a GitHub-hosted CI results summary",
+    "author": "Ahmedmazloumx1",
+    "head": "feature/LMR-55-ci-evidence",
+    "base": "main",
+    "head_sha": "dbdd0c9a5a319c373b60ecd5111b042436f63945",
+    "created_at": "2026-11-18T19:24:07Z",
+    "merged_at": "2026-11-19T18:29:16Z",
+    "merged_by": "abdelrahman-maher1",
+    "state": "closed",
+    "reviews": [
+      {
+        "reviewer": "abdelrahman-maher1",
+        "state": "APPROVED",
+        "commit": "dbdd0c9a5a319c373b60ecd5111b042436f63945",
+        "at": "2026-11-19T18:26:27Z",
+        "has_body": false
+      }
+    ],
+    "checks_at_head": [
+      {
+        "name": "SonarCloud Code Analysis",
+        "conclusion": "success"
+      },
+      {
+        "name": "PHP JavaScript SQL and security",
+        "conclusion": "success"
+      },
+      {
+        "name": "Jira key in branch and PR title",
+        "conclusion": "success"
+      },
+      {
+        "name": "SonarQube Cloud quality gate",
+        "conclusion": "success"
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "title": "LMR-181: Show parser errors in CI syntax logs",
+    "author": "Ahmedmazloumx1",
+    "head": "feature/LMR-181-syntax-diagnostics",
+    "base": "main",
+    "head_sha": "ca053726b49c809119187c6618afa19d65321917",
+    "created_at": "2026-11-18T19:24:09Z",
+    "merged_at": "2026-12-01T23:40:27Z",
+    "merged_by": "nermeen-kamal1",
+    "state": "closed",
+    "reviews": [
+      {
+        "reviewer": "nermeen-kamal1",
+        "state": "APPROVED",
+        "commit": "ca053726b49c809119187c6618afa19d65321917",
+        "at": "2026-12-01T23:40:04Z",
+        "has_body": false
+      }
+    ],
+    "checks_at_head": [
+      {
+        "name": "SonarCloud Code Analysis",
+        "conclusion": "success"
+      },
+      {
+        "name": "PHP JavaScript SQL and security",
+        "conclusion": "success"
+      },
+      {
+        "name": "Jira key in branch and PR title",
+        "conclusion": "success"
+      },
+      {
+        "name": "SonarQube Cloud quality gate",
+        "conclusion": "success"
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "title": "LMR-182: Add the SonarQube Cloud quality gate",
+    "author": "Ahmedmazloumx1",
+    "head": "feature/LMR-182-sonar-cloud",
+    "base": "main",
+    "head_sha": "810f086386d697a0a6be036b3e170a2741247954",
+    "created_at": "2026-11-18T19:24:45Z",
+    "merged_at": "2026-11-19T17:41:56Z",
+    "merged_by": "abdelrahman-maher1",
+    "state": "closed",
+    "reviews": [
+      {
+        "reviewer": "abdelrahman-maher1",
+        "state": "APPROVED",
+        "commit": "810f086386d697a0a6be036b3e170a2741247954",
+        "at": "2026-11-19T17:41:34Z",
+        "has_body": false
+      }
+    ],
+    "checks_at_head": [
+      {
+        "name": "SonarCloud Code Analysis",
+        "conclusion": "success"
+      },
+      {
+        "name": "SonarQube Cloud quality gate",
+        "conclusion": "success"
+      },
+      {
+        "name": "PHP JavaScript SQL and security",
+        "conclusion": "success"
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "title": "Refactor AuthService to use database for login attempts",
+    "author": "nermeen-kamal1",
+    "head": "nermeen-kamal1-patch-1",
+    "base": "bugfix/LMR-51-login-throttle-persistence",
+    "head_sha": "47d372f7fd40cff1db3ce883ec5281ee03cdb71e",
+    "created_at": "2026-12-02T00:33:52Z",
+    "merged_at": null,
+    "merged_by": null,
+    "state": "closed",
+    "reviews": [],
+    "checks_at_head": [
+      {
+        "name": "SonarCloud Code Analysis",
+        "conclusion": "failure"
+      },
+      {
+        "name": "PHP JavaScript SQL and security",
+        "conclusion": "success"
+      },
+      {
+        "name": "SonarQube Cloud quality gate",
+        "conclusion": "failure"
+      },
+      {
+        "name": "Jira key in branch and PR title",
+        "conclusion": "failure"
+      }
+    ]
+  },
+  {
+    "number": 9,
+    "title": "LMR-51: Persist login throttle across fresh sessions",
+    "author": "nermeen-kamal1",
+    "head": "bugfix/LMR-51-login-throttle-persistence",
+    "base": "main",
+    "head_sha": "31d1e8a1f611ca2e57d2aeac0dd336853d2ec803",
+    "created_at": "2026-12-02T00:53:48Z",
+    "merged_at": "2026-12-02T01:15:44Z",
+    "merged_by": "abdelrahman-maher1",
+    "state": "closed",
+    "reviews": [
+      {
+        "reviewer": "abdelrahman-maher1",
+        "state": "APPROVED",
+        "commit": "31d1e8a1f611ca2e57d2aeac0dd336853d2ec803",
+        "at": "2026-12-02T01:15:33Z",
+        "has_body": true
+      }
+    ],
+    "checks_at_head": [
+      {
+        "name": "SonarCloud Code Analysis",
+        "conclusion": "success"
+      },
+      {
+        "name": "PHP JavaScript SQL and security",
+        "conclusion": "success"
+      },
+      {
+        "name": "Jira key in branch and PR title",
+        "conclusion": "success"
+      },
+      {
+        "name": "SonarQube Cloud quality gate",
+        "conclusion": "success"
+      }
+    ]
+  },
+  {
+    "number": 10,
+    "title": "LMR-50: Cap merged cart quantities and keep transactions atomic",
+    "author": "nermeen-kamal1",
+    "head": "bugfix/LMR-50-safe-cart-merge",
+    "base": "main",
+    "head_sha": "df14eed10b9d3ef0d294d7be70db80c27ef138c1",
+    "created_at": "2026-12-03T01:01:36Z",
+    "merged_at": null,
+    "merged_by": null,
+    "state": "open",
+    "reviews": [
+      {
+        "reviewer": "abdelrahman-maher1",
+        "state": "COMMENTED",
+        "commit": "babac8bd3e6c9bdcf5cfbb067a688d45ea769ff4",
+        "at": "2026-12-03T01:04:19Z",
+        "has_body": true
+      },
+      {
+        "reviewer": "abdelrahman-maher1",
+        "state": "APPROVED",
+        "commit": "babac8bd3e6c9bdcf5cfbb067a688d45ea769ff4",
+        "at": "2026-12-03T01:04:36Z",
+        "has_body": true
+      },
+      {
+        "reviewer": "abdelrahman-maher1",
+        "state": "DISMISSED",
+        "commit": "babac8bd3e6c9bdcf5cfbb067a688d45ea769ff4",
+        "at": "2026-12-03T01:04:50Z",
+        "has_body": true
+      }
+    ],
+    "checks_at_head": [
+      {
+        "name": "SonarQube Cloud quality gate",
+        "conclusion": "failure"
+      },
+      {
+        "name": "PHP JavaScript SQL and security",
+        "conclusion": "success"
+      },
+      {
+        "name": "Jira key in branch and PR title",
+        "conclusion": "success"
+      }
+    ]
+  }
+]
