@@ -140,6 +140,11 @@ try {
   await guest.post('/logout', {});
   await guest.page('/login');
   check((await guest.post('/login', { email: 'customer@example.test', password })).location === '/', 'Password with special characters authenticates');
+  run('tests/fixtures.php', 'set-customer-status', 'Suspended');
+  check((await guest.request('/account')).location === '/login', 'Suspended account loses access through its existing session');
+  check((await guest.page('/login')).includes('Your session has ended.'), 'Revoked session explains the sign-out');
+  run('tests/fixtures.php', 'set-customer-status', 'Active');
+  check((await guest.post('/login', { email: 'customer@example.test', password })).location === '/', 'Reactivated account can sign in again');
   const throttleSessionA = new Client();
   for (let attempt = 0; attempt < 5; attempt++) {
     await throttleSessionA.page('/login');
@@ -178,6 +183,9 @@ try {
   check((await admin.post('/admin/categories/delete', { category_id: run('tests/fixtures.php', 'category-id') })).location === '/admin/categories', 'Category deletion succeeds');
   check((await admin.post('/admin/products/delete', { product_id: run('tests/fixtures.php', 'duplicate-id') })).location === '/admin/products', 'Product soft deletion succeeds');
   check((await admin.post('/admin/users/delete', { user_id: run('tests/fixtures.php', 'customer-id') })).location === '/admin/users', 'Customer soft deletion succeeds');
+  check((await guest.request('/account')).location === '/login', 'Deleted account loses access through its existing session');
+  run('tests/fixtures.php', 'demote-admin');
+  check((await admin.request('/admin')).location === '/login', 'Role change removes admin access without sign-out');
   check(!/PHP (?:Warning|Fatal|Deprecated)|Uncaught/.test(logs), 'Server log has no PHP runtime errors');
   console.log(`\n${checks} checks passed.`);
 } finally {
