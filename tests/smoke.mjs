@@ -178,6 +178,24 @@ try {
   check((await admin.post('/admin/categories/delete', { category_id: run('tests/fixtures.php', 'category-id') })).location === '/admin/categories', 'Category deletion succeeds');
   check((await admin.post('/admin/products/delete', { product_id: run('tests/fixtures.php', 'duplicate-id') })).location === '/admin/products', 'Product soft deletion succeeds');
   check((await admin.post('/admin/users/delete', { user_id: run('tests/fixtures.php', 'customer-id') })).location === '/admin/users', 'Customer soft deletion succeeds');
+  // LMR-21: allowlisted sorting and bounded pagination
+  const activeProducts = Number(run('tests/fixtures.php', 'catalog-pages'));
+  const shopper = new Client();
+  const cards = html => (html.match(/class="product-price/g) || []).length;
+  const names = html => [...new Set([...html.matchAll(/Page Art (\d\d)/g)].map(m => Number(m[1])))];
+  const first = await shopper.page('/products?search=Page+Art&sort=price_desc');
+  check(cards(first) === 12 && first.includes('14 artworks') && first.includes('page 1 of 2'), 'Catalog shows 12 of 14 matches on page 1');
+  check(names(first)[0] === 14 && names(first).every((n, i, all) => i === 0 || all[i - 1] > n), 'Price high-to-low sort orders the page');
+  check(first.includes('href="/products?search=Page+Art&amp;sort=price_desc&amp;page=2"'), 'Page links keep search and sort');
+  const second = await shopper.page('/products?search=Page+Art&sort=price_desc&page=2');
+  check(cards(second) === 2 && names(second).join() === '2,1', 'Page 2 holds the remaining results in the same order');
+  check(names((await shopper.page('/products?search=Page+Art&sort=price_asc')))[0] === 1, 'Price low-to-high sort starts with the cheapest');
+  const injected = await shopper.page('/products?search=Page+Art&sort=price%3B+DROP+TABLE+products');
+  check(cards(injected) === 12 && injected.includes('value="newest" selected'), 'Unknown sort value falls back to newest');
+  const beyond = await shopper.page('/products?search=Page+Art&page=99');
+  check(cards(beyond) === 2 && beyond.includes('That page does not exist. Showing page 2 of 2.'), 'Out-of-range page shows the last page with a notice');
+  check(cards(await shopper.page('/products?page=abc')) === Math.min(12, activeProducts), 'Non-numeric page falls back to page 1');
+  check((await shopper.page('/products?search=no-such-artwork')).includes('No products matched your parameters.'), 'Empty result shows the empty state');
   check(!/PHP (?:Warning|Fatal|Deprecated)|Uncaught/.test(logs), 'Server log has no PHP runtime errors');
   console.log(`\n${checks} checks passed.`);
 } finally {
