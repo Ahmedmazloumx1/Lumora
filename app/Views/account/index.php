@@ -142,13 +142,13 @@
         </h2>
 
         <?php if (!empty($error)) { ?>
-            <div class="alert alert-danger border-0 small text-center mb-4" style="background-color: rgba(239, 68, 68, 0.1); color: #f87171;">
+            <div role="alert" class="alert alert-danger border-0 small text-center mb-4" style="background-color: rgba(239, 68, 68, 0.1); color: #f87171;">
                 <i class="fa-solid fa-triangle-exclamation me-2"></i> <?php echo htmlspecialchars($error); ?>
             </div>
         <?php } ?>
 
         <?php if (!empty($success)) { ?>
-            <div class="alert alert-success border-0 small text-center mb-4" style="background-color: rgba(16, 185, 129, 0.1); color: #34d399;">
+            <div role="status" class="alert alert-success border-0 small text-center mb-4" style="background-color: rgba(16, 185, 129, 0.1); color: #34d399;">
                 <i class="fa-solid fa-circle-check me-2"></i> <?php echo htmlspecialchars($success); ?>
             </div>
         <?php } ?>
@@ -248,16 +248,16 @@
 
                         <div class="row g-3">
                             <div class="col-md-6">
-                                <label class="form-label">CONSIGNEE NAME</label>
-                                <input type="text" class="form-control" name="name" value="<?php echo htmlspecialchars($user['name'] ?? ''); ?>" required>
+                                <label class="form-label" for="account-index-name">CONSIGNEE NAME</label>
+                                <input id="account-index-name" type="text" class="form-control" name="name" value="<?php echo htmlspecialchars($user['name'] ?? ''); ?>" required>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label">CONTACT PHONE (Egyptian Mobile)</label>
-                                <input type="tel" class="form-control" name="contact" value="<?php echo htmlspecialchars($user['contact'] ?? ''); ?>" required pattern="^01[0125][0-9]{8}$">
+                                <label class="form-label" for="account-index-contact">CONTACT PHONE (Egyptian Mobile)</label>
+                                <input id="account-index-contact" type="tel" class="form-control" name="contact" value="<?php echo htmlspecialchars($user['contact'] ?? ''); ?>" required pattern="^01[0125][0-9]{8}$">
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label">GOVERNORATE</label>
-                                <select class="form-select" name="city" required>
+                                <label class="form-label" for="account-index-city">GOVERNORATE</label>
+                                <select id="account-index-city" class="form-select" name="city" required>
                                     <?php
                                         $govs = ['Cairo', 'Giza', 'Alexandria', 'Qalyubia', 'Sharqia', 'Dakahlia', 'Gharbia', 'Monufia', 'Beheira', 'Kafr El Sheikh', 'Damietta', 'Port Said', 'Ismailia', 'Suez', 'Fayoum', 'Beni Suef', 'Minya', 'Asyut', 'Sohag', 'Qena', 'Luxor', 'Aswan'];
                                         foreach ($govs as $gov) {
@@ -268,8 +268,8 @@
                                 </select>
                             </div>
                             <div class="col-12">
-                                <label class="form-label">DETAILED SHIPPING ADDRESS</label>
-                                <input type="text" class="form-control" name="address" value="<?php echo htmlspecialchars($user['address'] ?? ''); ?>" required>
+                                <label class="form-label" for="account-index-address">DETAILED SHIPPING ADDRESS</label>
+                                <input id="account-index-address" type="text" class="form-control" name="address" value="<?php echo htmlspecialchars($user['address'] ?? ''); ?>" required>
                             </div>
                         </div>
 
@@ -283,16 +283,16 @@
                         <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(\App\Core\Session::get('csrf_token')); ?>">
 
                         <div class="mb-3">
-                            <label class="form-label">CURRENT PASSWORD</label>
-                            <input type="password" class="form-control" name="current_password" required placeholder="••••••••">
+                            <label class="form-label" for="account-index-current-password">CURRENT PASSWORD</label>
+                            <input id="account-index-current-password" type="password" class="form-control" name="current_password" required placeholder="••••••••">
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">NEW PASSWORD (minimum 8 characters)</label>
-                            <input type="password" class="form-control" name="new_password" required placeholder="••••••••" pattern=".{8,}">
+                            <label class="form-label" for="account-index-new-password">NEW PASSWORD (minimum 8 characters)</label>
+                            <input id="account-index-new-password" type="password" class="form-control" name="new_password" required placeholder="••••••••" pattern=".{8,}">
                         </div>
                         <div class="mb-4">
-                            <label class="form-label">CONFIRM NEW PASSWORD</label>
-                            <input type="password" class="form-control" name="confirm_password" required placeholder="••••••••" pattern=".{8,}">
+                            <label class="form-label" for="account-index-confirm-password">CONFIRM NEW PASSWORD</label>
+                            <input id="account-index-confirm-password" type="password" class="form-control" name="confirm_password" required placeholder="••••••••" pattern=".{8,}">
                         </div>
 
                         <button type="submit" class="btn btn-gold">UPDATE SECURE PASSWORD</button>
