@@ -46,9 +46,9 @@ class CategoryController extends Controller {
         }
 
         $input = $this->request->getBody();
-        $name = $input['category_name'] ?? '';
+        $name = trim((string)($input['category_name'] ?? ''));
 
-        if (empty($name)) {
+        if ($name === '') {
             Session::set('flash_error', 'Category name is required.');
             header('Location: /admin/categories');
             exit();

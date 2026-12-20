@@ -165,6 +165,9 @@ try {
   check((await admin.page('/')).includes(`/public/img/${uploadedLogo}`), 'Uploaded logo appears in storefront header');
   check((await admin.post('/admin/categories/add', { category_name: 'Test Collection' })).location === '/admin/categories', 'Category creation succeeds');
   check((await admin.page('/admin/categories')).includes('Test Collection'), 'New category renders');
+  const categoriesBefore = run('tests/fixtures.php', 'category-count');
+  check((await admin.post('/admin/categories/add', { category_name: '   ' })).location === '/admin/categories', 'Whitespace category name is redirected');
+  check(run('tests/fixtures.php', 'category-count') === categoriesBefore, 'Whitespace-only category name is rejected (LMR-183)');
   check((await admin.post('/admin/products/duplicate', { product_id: fixtures.first })).location === '/admin/products', 'Product duplication succeeds');
   check((await admin.post('/admin/products/duplicate', { product_id: fixtures.first })).location === '/admin/products', 'Repeated duplication uses unique SKU');
   check((await admin.post('/admin/products/bulk-edit', { type: 'flat', action: 'subtract', amount: 999999 })).location === '/admin/products', 'Bulk price subtraction cannot become negative');

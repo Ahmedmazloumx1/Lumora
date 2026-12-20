@@ -46,6 +46,9 @@ switch ($argv[1] ?? '') {
     case 'category-id':
         echo $db->query("SELECT id FROM categories WHERE slug='test-collection'")->fetchColumn();
         break;
+    case 'category-count':
+        echo $db->query('SELECT COUNT(*) FROM categories')->fetchColumn();
+        break;
     case 'duplicate-id':
         echo $db->query("SELECT id FROM products WHERE status='Draft' ORDER BY id DESC LIMIT 1")->fetchColumn();
         break;
