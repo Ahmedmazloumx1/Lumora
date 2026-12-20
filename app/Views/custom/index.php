@@ -46,7 +46,7 @@
             text-align: center;
         }
 
-        .configurator-header h2 {
+        .configurator-header h1 {
             font-family: var(--font-headings);
             letter-spacing: 1.5px;
             font-size: 2rem;
@@ -85,6 +85,11 @@
         .option-select-card:hover {
             border-color: rgba(212, 175, 55, 0.4);
             background-color: rgba(212, 175, 55, 0.02);
+        }
+
+        .option-select-card:focus-visible {
+            outline: 3px solid var(--accent-gold);
+            outline-offset: 2px;
         }
 
         .option-select-card.active {
@@ -143,12 +148,12 @@
                 
                 <div class="configurator-card shadow">
                     <div class="configurator-header">
-                        <h2>BESPOKE ART CONFIGURATOR</h2>
+                        <h1>BESPOKE ART CONFIGURATOR</h1>
                     </div>
                     
                     <div class="card-body p-4 p-md-5">
                         <?php if (!empty($error)) { ?>
-                            <div class="alert alert-danger border-0 small text-center mb-4" style="background-color: rgba(239, 68, 68, 0.1); color: #f87171;">
+                            <div role="alert" class="alert alert-danger border-0 small text-center mb-4" style="background-color: rgba(239, 68, 68, 0.1); color: #f87171;">
                                 <i class="fa-solid fa-triangle-exclamation me-2"></i> <?php echo htmlspecialchars($error); ?>
                             </div>
                         <?php } ?>
@@ -158,19 +163,19 @@
 
                             <!-- Step 1: Brand/Subject Group -->
                             <div class="mb-3">
-                                <label class="form-label">1. SUBJECT CATEGORY / BRAND</label>
-                                <input type="text" class="form-control" name="brand" placeholder="E.g., Porsche, Gaming Setup, Abstract Geometry" required>
+                                <label class="form-label" for="custom-index-brand">1. SUBJECT CATEGORY / BRAND</label>
+                                <input id="custom-index-brand" type="text" class="form-control" name="brand" placeholder="E.g., Porsche, Gaming Setup, Abstract Geometry" required>
                             </div>
 
                             <!-- Step 2: Specific Model / Spec Details -->
                             <div class="mb-4">
-                                <label class="form-label">2. MODEL NAME / SPECIFIC DETAILS</label>
-                                <input type="text" class="form-control" name="model" placeholder="E.g., 911 GT3 RS 2026 or Cyberpunk Neon Panel" required>
+                                <label class="form-label" for="custom-index-model">2. MODEL NAME / SPECIFIC DETAILS</label>
+                                <input id="custom-index-model" type="text" class="form-control" name="model" placeholder="E.g., 911 GT3 RS 2026 or Cyberpunk Neon Panel" required>
                             </div>
 
                             <!-- Step 3: Artwork Style -->
                             <div class="mb-4">
-                                <label class="form-label d-block mb-3">3. CHOOSE DESIGN STYLE</label>
+                                <span class="form-label d-block mb-3" id="custom-style-label">3. CHOOSE DESIGN STYLE</span>
                                 <div class="row g-3">
                                     <div class="col-md-4">
                                         <div class="option-select-card active" onclick="selectOption(this, 'style', 'Silhouette')">
@@ -196,7 +201,7 @@
 
                             <!-- Step 4: Dimensions Size -->
                             <div class="mb-4">
-                                <label class="form-label d-block mb-3">4. SELECT ARTWORK DIMENSIONS</label>
+                                <span class="form-label d-block mb-3" id="custom-size-label">4. SELECT ARTWORK DIMENSIONS</span>
                                 <div class="row g-3">
                                     <div class="col-md-4">
                                         <div class="option-select-card active" onclick="selectOption(this, 'size', 'Medium')">
@@ -222,14 +227,14 @@
 
                             <!-- Step 5: Custom text -->
                             <div class="mb-4">
-                                <label class="form-label">5. CUSTOM NOTE / TEXT ENGRAVING (Optional)</label>
-                                <input type="text" class="form-control" name="custom_text" placeholder="E.g., Engrave text: 'MY GT3'">
+                                <label class="form-label" for="custom-index-custom-text">5. CUSTOM NOTE / TEXT ENGRAVING (Optional)</label>
+                                <input id="custom-index-custom-text" type="text" class="form-control" name="custom_text" placeholder="E.g., Engrave text: 'MY GT3'">
                             </div>
 
                             <!-- Step 6: Reference file upload -->
                             <div class="mb-4">
-                                <label class="form-label">6. REFERENCE PHOTO / DESIGN DRAFT (Max 5MB)</label>
-                                <input type="file" class="form-control" name="reference_photo" accept="image/*">
+                                <label class="form-label" for="custom-index-reference-photo">6. REFERENCE PHOTO / DESIGN DRAFT (Max 5MB)</label>
+                                <input id="custom-index-reference-photo" type="file" class="form-control" name="reference_photo" accept="image/*">
                             </div>
 
                             <button type="submit" id="submitBtn" class="btn btn-gold w-100 mt-3">SUBMIT SPEC REQUEST</button>
@@ -244,8 +249,14 @@
     <script>
         function selectOption(element, type, val) {
             const container = element.closest('.row');
-            container.querySelectorAll('.option-select-card').forEach(el => el.classList.remove('active'));
+            container.querySelectorAll('.option-select-card').forEach(el => {
+                el.classList.remove('active');
+                el.setAttribute('aria-checked', 'false');
+                el.tabIndex = -1;
+            });
             element.classList.add('active');
+            element.setAttribute('aria-checked', 'true');
+            element.tabIndex = 0;
             
             if (type === 'style') {
                 document.getElementById('selectedStyleVal').value = val;
@@ -253,6 +264,30 @@
                 document.getElementById('selectedSizeVal').value = val;
             }
         }
+
+        // LMR-187: the style and size choosers behave as keyboard-operable radio groups
+        [['custom-style-label'], ['custom-size-label']].forEach(([labelId]) => {
+            const group = document.getElementById(labelId).nextElementSibling;
+            group.setAttribute('role', 'radiogroup');
+            group.setAttribute('aria-labelledby', labelId);
+            const cards = [...group.querySelectorAll('.option-select-card')];
+            cards.forEach((card, index) => {
+                const active = card.classList.contains('active');
+                card.setAttribute('role', 'radio');
+                card.setAttribute('aria-checked', active ? 'true' : 'false');
+                card.tabIndex = active ? 0 : -1;
+                card.addEventListener('keydown', event => {
+                    let target = null;
+                    if (event.key === 'Enter' || event.key === ' ') target = card;
+                    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') target = cards[(index + 1) % cards.length];
+                    if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') target = cards[(index - 1 + cards.length) % cards.length];
+                    if (!target) return;
+                    event.preventDefault();
+                    target.click();
+                    target.focus();
+                });
+            });
+        });
 
         document.getElementById('configForm').addEventListener('submit', function() {
             document.getElementById('submitBtn').disabled = true;
