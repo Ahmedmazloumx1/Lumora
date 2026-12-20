@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Core\Database;
+use App\Core\Session;
 use App\Repositories\UserRepository;
 use PDO;
 
@@ -43,6 +44,32 @@ class AuthService {
         $this->resetAttempts($normalizedEmail);
 
         return ['success' => true, 'user' => $user];
+    }
+
+    /**
+     * Re-check the signed-in account on every request (LMR-52).
+     * A deleted or suspended account loses its existing session, and a changed role takes effect immediately.
+     */
+    public function revalidateSession(): void {
+        $userId = (int)(Session::get('user_id') ?? 0);
+        if ($userId < 1) {
+            return;
+        }
+
+        $user = $this->userRepo->findSessionUser($userId);
+        if ($user === null || $user['status'] !== 'Active') {
+            $_SESSION = [];
+            if (session_status() === PHP_SESSION_ACTIVE) {
+                session_regenerate_id(true);
+            }
+            Session::set('csrf_token', bin2hex(random_bytes(32)));
+            Session::set('flash_error', 'Your session has ended. Please sign in again or contact administration.');
+            return;
+        }
+
+        Session::set('user_role', (int)$user['role_id']);
+        Session::set('user_name', $user['name']);
+        Session::set('user_email', $user['email']);
     }
 
     /**
