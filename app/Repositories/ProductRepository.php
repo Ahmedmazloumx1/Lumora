@@ -13,34 +13,71 @@ class ProductRepository {
         $this->db = Database::getConnection();
     }
 
+    /** Allowlisted catalog orderings; the id tiebreaker keeps pages stable. */
+    public const SORTS = [
+        'newest' => 'p.created_at DESC, p.id DESC',
+        'price_asc' => 'p.price ASC, p.id ASC',
+        'price_desc' => 'p.price DESC, p.id DESC',
+    ];
+
     /**
-     * Retrieve catalog products with filters
+     * Retrieve catalog products with filters, an allowlisted sort and an optional page window
      */
-    public function all(array $filters = []): array {
+    public function all(array $filters = [], ?int $limit = null, int $offset = 0): array {
+        [$where, $params] = $this->catalogWhere($filters);
+        $sort = self::SORTS[$filters['sort'] ?? 'newest'] ?? self::SORTS['newest'];
+
         $sql = "SELECT p.*, c.name as category_name,
                 (SELECT image_path FROM product_gallery pg WHERE pg.product_id = p.id ORDER BY pg.display_order, pg.id LIMIT 1) as main_image
-                FROM products p 
-                JOIN categories c ON c.id = p.category_id 
-                WHERE p.status = 'Active' AND p.deleted_at IS NULL";
+                FROM products p
+                JOIN categories c ON c.id = p.category_id
+                WHERE {$where}
+                ORDER BY {$sort}";
+        if ($limit !== null) {
+            $sql .= ' LIMIT :limit OFFSET :offset';
+        }
 
+        $stmt = $this->db->prepare($sql);
+        foreach ($params as $key => $value) {
+            $stmt->bindValue($key, $value);
+        }
+        if ($limit !== null) {
+            $stmt->bindValue('limit', max(1, $limit), PDO::PARAM_INT);
+            $stmt->bindValue('offset', max(0, $offset), PDO::PARAM_INT);
+        }
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+
+    /**
+     * Count catalog products matching the same filters as all()
+     */
+    public function count(array $filters = []): int {
+        [$where, $params] = $this->catalogWhere($filters);
+        $stmt = $this->db->prepare("SELECT COUNT(*) FROM products p JOIN categories c ON c.id = p.category_id WHERE {$where}");
+        $stmt->execute($params);
+        return (int)$stmt->fetchColumn();
+    }
+
+    /**
+     * @return array{0: string, 1: array<string, string>}
+     */
+    private function catalogWhere(array $filters): array {
+        $where = "p.status = 'Active' AND p.deleted_at IS NULL";
         $params = [];
 
         if (!empty($filters['category'])) {
-            $sql .= " AND c.slug = :category";
-            $params['category'] = $filters['category'];
+            $where .= " AND c.slug = :category";
+            $params['category'] = (string)$filters['category'];
         }
 
         if (!empty($filters['search'])) {
-            $sql .= " AND (p.name LIKE :search_name OR p.description LIKE :search_desc)";
+            $where .= " AND (p.name LIKE :search_name OR p.description LIKE :search_desc)";
             $params['search_name'] = "%{$filters['search']}%";
             $params['search_desc'] = "%{$filters['search']}%";
         }
 
-        $sql .= " ORDER BY p.created_at DESC";
-
-        $stmt = $this->db->prepare($sql);
-        $stmt->execute($params);
-        return $stmt->fetchAll();
+        return [$where, $params];
     }
 
     /**
