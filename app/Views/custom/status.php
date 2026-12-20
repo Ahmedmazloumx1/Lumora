@@ -78,6 +78,7 @@
             border: 1px solid rgba(239, 68, 68, 0.3) !important;
         }
     </style>
+    <link rel="stylesheet" href="/public/css/a11y.css">
 </head>
 <body>
 

@@ -137,6 +137,7 @@
             object-fit: contain;
         }
     </style>
+    <link rel="stylesheet" href="/public/css/a11y.css">
 </head>
 <body>
 
@@ -144,7 +145,7 @@
     <?php include APP_PATH . '/Views/layouts/header.php'; ?>
 
     <div class="container py-5 mt-4">
-        <div class="row g-5">
+        <div class="row g-4 g-lg-5">
             <!-- Left Column: Gallery Images -->
             <div class="col-lg-6">
                 <div class="img-showcase mb-3">

@@ -178,6 +178,7 @@
             border-color: var(--accent-gold-hover) !important;
         }
     </style>
+    <link rel="stylesheet" href="/public/css/a11y.css">
 </head>
 <body>
 
