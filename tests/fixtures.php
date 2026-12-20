@@ -31,6 +31,9 @@ switch ($argv[1] ?? '') {
     case 'exhaust-stock':
         $db->exec("UPDATE products SET stock_qty=0 WHERE slug='lumora-sample-wall-art'");
         break;
+     case 'boost-second-stock':
+        $db->exec("UPDATE products SET stock_qty=2000 WHERE slug='second-artwork'");
+        break;
     case 'verify-rollback':
         if ((int)$db->query('SELECT COUNT(*) FROM orders')->fetchColumn() !== 1) {
             throw new RuntimeException('Failed checkout created an order.');

@@ -177,6 +177,18 @@ try {
   check(run('tests/fixtures.php', 'verify-statuses').includes('verified'), 'Invalid order statuses are ignored');
   check((await admin.post('/admin/categories/delete', { category_id: run('tests/fixtures.php', 'category-id') })).location === '/admin/categories', 'Category deletion succeeds');
   check((await admin.post('/admin/products/delete', { product_id: run('tests/fixtures.php', 'duplicate-id') })).location === '/admin/products', 'Product soft deletion succeeds');
+  run('tests/fixtures.php', 'boost-second-stock');
+  const mergePassword = randomBytes(12).toString('hex');
+  const mergeUser = new Client();
+  await mergeUser.page('/register');
+  check((await mergeUser.post('/register', { name: 'Merge Customer', email: 'merge@example.test', password: mergePassword, contact: '01012345677', city: 'Cairo', address: 'Test street' })).location === '/', 'Cart merge test customer registers');
+  await mergeUser.page('/');
+  check((await mergeUser.post('/cart/add', { product_id: fixtures.second, quantity: 600 })).location === '/cart', 'Customer adds 600 items to cart');
+  const mergeGuest = new Client();
+  await mergeGuest.page('/login');
+  check((await mergeGuest.post('/cart/add', { product_id: fixtures.second, quantity: 600 })).location === '/cart', 'Guest adds 600 items to cart');
+  check((await mergeGuest.post('/login', { email: 'merge@example.test', password: mergePassword })).location === '/', 'Cart merge above 999 limit completes sign-in without HTTP 500');
+  check((await mergeGuest.page('/cart')).includes('value="999"'), 'Merged cart quantity caps at 999 limit');
   check((await admin.post('/admin/users/delete', { user_id: run('tests/fixtures.php', 'customer-id') })).location === '/admin/users', 'Customer soft deletion succeeds');
   check(!/PHP (?:Warning|Fatal|Deprecated)|Uncaught/.test(logs), 'Server log has no PHP runtime errors');
   console.log(`\n${checks} checks passed.`);
