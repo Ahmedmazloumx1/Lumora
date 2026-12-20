@@ -75,9 +75,20 @@ class AccountController extends Controller {
 
         $userId = (int)Session::get('user_id');
         $input = $this->request->getBody();
+        $profile = [];
+        foreach (['name', 'contact', 'city', 'address'] as $field) {
+            $profile[$field] = is_string($input[$field] ?? null) ? trim($input[$field]) : '';
+        }
+
+        // LMR-53: name, city and address are required; whitespace-only values are rejected
+        if ($profile['name'] === '' || $profile['city'] === '' || $profile['address'] === '') {
+            Session::set('flash_error', 'Name, city and address are required. Your saved profile was not changed.');
+            header('Location: /account');
+            exit();
+        }
 
         // Server-side Egyptian phone validation [1.1.2]
-        if (!preg_match("/^01[0125][0-9]{8}$/", $input['contact'] ?? '')) {
+        if (!preg_match("/^01[0125][0-9]{8}$/", $profile['contact'])) {
             Session::set('flash_error', 'Invalid phone number format. Please enter an active 11-digit Egyptian mobile number.');
             header('Location: /account');
             exit();
@@ -90,14 +101,14 @@ class AccountController extends Controller {
         ");
 
         $stmt->execute([
-            'name'    => $input['name'] ?? '',
-            'contact' => $input['contact'] ?? '',
-            'city'    => $input['city'] ?? '',
-            'address' => $input['address'] ?? '',
+            'name'    => $profile['name'],
+            'contact' => $profile['contact'],
+            'city'    => $profile['city'],
+            'address' => $profile['address'],
             'id'      => $userId
         ]);
 
-        Session::set('user_name', $input['name']); // Update session header greeting
+        Session::set('user_name', $profile['name']); // Update session header greeting
         Session::set('flash_success', 'Shipping profile information updated successfully.');
         header('Location: /account');
         exit();
