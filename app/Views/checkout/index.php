@@ -106,12 +106,12 @@
     </header>
 
     <div class="container py-5 mt-5">
-        <h2 class="fw-bold mb-4" style="font-family: var(--font-headings); font-size: 2.25rem; letter-spacing: 0.5px;">
+        <h1 class="fw-bold mb-4" style="font-family: var(--font-headings); font-size: 2.25rem; letter-spacing: 0.5px;">
             <i class="fa-solid fa-lock text-warning me-2" style="color: var(--accent-gold) !important;"></i>SECURE CHECKOUT
-        </h2>
+        </h1>
 
         <?php if (!empty($error)) { ?>
-            <div class="alert alert-danger border-0 small text-center mb-4" style="background-color: rgba(239, 68, 68, 0.1); color: #f87171;">
+            <div role="alert" class="alert alert-danger border-0 small text-center mb-4" style="background-color: rgba(239, 68, 68, 0.1); color: #f87171;">
                 <i class="fa-solid fa-triangle-exclamation me-2"></i> <?php echo htmlspecialchars($error); ?>
             </div>
         <?php } ?>
@@ -127,19 +127,19 @@
 
                         <!-- Full Name -->
                         <div class="mb-3">
-                            <label class="form-label">CONSIGNEE FULL NAME</label>
-                            <input type="text" class="form-control" name="shipping_name" value="<?php echo htmlspecialchars($user['name'] ?? ''); ?>" required placeholder="E.g., Ahmed Ali">
+                            <label class="form-label" for="checkout-index-shipping-name">CONSIGNEE FULL NAME</label>
+                            <input id="checkout-index-shipping-name" type="text" class="form-control" name="shipping_name" value="<?php echo htmlspecialchars($user['name'] ?? ''); ?>" required placeholder="E.g., Ahmed Ali">
                         </div>
 
                         <!-- Phone Validation -->
                         <div class="mb-3">
-                            <label class="form-label">CONTACT PHONE NUMBER (Egyptian Mobile)</label>
-                            <input type="tel" class="form-control" name="shipping_phone" value="<?php echo htmlspecialchars($user['contact'] ?? ''); ?>" required placeholder="01012345678" pattern="^01[0125][0-9]{8}$" title="Requires standard 11 digit mobile number beginning with 010, 011, 012, or 015">
+                            <label class="form-label" for="checkout-index-shipping-phone">CONTACT PHONE NUMBER (Egyptian Mobile)</label>
+                            <input id="checkout-index-shipping-phone" type="tel" class="form-control" name="shipping_phone" value="<?php echo htmlspecialchars($user['contact'] ?? ''); ?>" required placeholder="01012345678" pattern="^01[0125][0-9]{8}$" title="Requires standard 11 digit mobile number beginning with 010, 011, 012, or 015">
                         </div>
 
                         <!-- Governorate Selector -->
                         <div class="mb-3">
-                            <label class="form-label">GOVERNORATE</label>
+                            <label class="form-label" for="citySelect">GOVERNORATE</label>
                             <select class="form-select" name="shipping_city" id="citySelect" required onchange="calculateShippingAndGrandTotal()">
                                 <option value="" disabled selected>Select your region</option>
                                 <?php
@@ -154,8 +154,8 @@
 
                         <!-- Detailed Shipping Address -->
                         <div class="mb-4">
-                            <label class="form-label">DETAILED DELIVERY ADDRESS</label>
-                            <input type="text" class="form-control" name="shipping_address" value="<?php echo htmlspecialchars($user['address'] ?? ''); ?>" required placeholder="Street Name, Building No, Apartment No.">
+                            <label class="form-label" for="checkout-index-shipping-address">DETAILED DELIVERY ADDRESS</label>
+                            <input id="checkout-index-shipping-address" type="text" class="form-control" name="shipping_address" value="<?php echo htmlspecialchars($user['address'] ?? ''); ?>" required placeholder="Street Name, Building No, Apartment No.">
                         </div>
 
                         <h4 class="text-white fw-bold mb-3 mt-5" style="font-family: var(--font-headings); letter-spacing: 0.5px;">2. PAYMENT OPTIONS</h4>
