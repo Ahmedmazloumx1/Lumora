@@ -1,0 +1,591 @@
+{
+  "commit": "4b3bffe",
+  "run_at": "2026-12-11T02:16:16.896Z",
+  "browser": "Chrome/158.0.8127.108",
+  "widths": [
+    375,
+    768,
+    1280
+  ],
+  "responsive": [
+    {
+      "width": 375,
+      "path": "/",
+      "final_path": "/",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [
+        "button \"Open Navigation Menu\" 20x26",
+        "a \"View Saved Items\" 22x26"
+      ],
+      "small_count": 2,
+      "screenshot": "shots/375_.png"
+    },
+    {
+      "width": 375,
+      "path": "/products",
+      "final_path": "/products",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [
+        "button \"Open Navigation Menu\" 20x26",
+        "a \"View Saved Items\" 22x26"
+      ],
+      "small_count": 2,
+      "screenshot": "shots/375_products.png"
+    },
+    {
+      "width": 375,
+      "path": "/product?slug=lumora-sample-wall-art",
+      "final_path": "/product",
+      "overflow": 12,
+      "clipped": [],
+      "small_targets": [
+        "button \"Open Navigation Menu\" 20x26",
+        "a \"View Saved Items\" 22x26"
+      ],
+      "small_count": 2,
+      "screenshot": "shots/375_product_slug_lumora_sample_wall_art.png"
+    },
+    {
+      "width": 375,
+      "path": "/cart",
+      "final_path": "/cart",
+      "overflow": 0,
+      "clipped": [
+        "button \"Update\"",
+        "button \"Remove item\"",
+        "a \"CHECKOUT\""
+      ],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/375_cart.png"
+    },
+    {
+      "width": 375,
+      "path": "/checkout",
+      "final_path": "/checkout",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [
+        "input#codMethod[name=payment_method] \"COD\" 14x16"
+      ],
+      "small_count": 1,
+      "screenshot": "shots/375_checkout.png"
+    },
+    {
+      "width": 375,
+      "path": "/account",
+      "final_path": "/account",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/375_account.png"
+    },
+    {
+      "width": 375,
+      "path": "/login",
+      "final_path": "/",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [
+        "button \"Open Navigation Menu\" 20x26",
+        "a \"View Saved Items\" 22x26"
+      ],
+      "small_count": 2,
+      "screenshot": "shots/375_login.png"
+    },
+    {
+      "width": 375,
+      "path": "/register",
+      "final_path": "/",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [
+        "button \"Open Navigation Menu\" 20x26",
+        "a \"View Saved Items\" 22x26"
+      ],
+      "small_count": 2,
+      "screenshot": "shots/375_register.png"
+    },
+    {
+      "width": 375,
+      "path": "/about",
+      "final_path": "/about",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/375_about.png"
+    },
+    {
+      "width": 375,
+      "path": "/faq",
+      "final_path": "/faq",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/375_faq.png"
+    },
+    {
+      "width": 375,
+      "path": "/custom-order",
+      "final_path": "/custom-order",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/375_custom_order.png"
+    },
+    {
+      "width": 768,
+      "path": "/",
+      "final_path": "/",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/768_.png"
+    },
+    {
+      "width": 768,
+      "path": "/products",
+      "final_path": "/products",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/768_products.png"
+    },
+    {
+      "width": 768,
+      "path": "/product?slug=lumora-sample-wall-art",
+      "final_path": "/product",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/768_product_slug_lumora_sample_wall_art.png"
+    },
+    {
+      "width": 768,
+      "path": "/cart",
+      "final_path": "/cart",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/768_cart.png"
+    },
+    {
+      "width": 768,
+      "path": "/checkout",
+      "final_path": "/checkout",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/768_checkout.png"
+    },
+    {
+      "width": 768,
+      "path": "/account",
+      "final_path": "/account",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/768_account.png"
+    },
+    {
+      "width": 768,
+      "path": "/login",
+      "final_path": "/",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/768_login.png"
+    },
+    {
+      "width": 768,
+      "path": "/register",
+      "final_path": "/",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/768_register.png"
+    },
+    {
+      "width": 768,
+      "path": "/about",
+      "final_path": "/about",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/768_about.png"
+    },
+    {
+      "width": 768,
+      "path": "/faq",
+      "final_path": "/faq",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/768_faq.png"
+    },
+    {
+      "width": 768,
+      "path": "/custom-order",
+      "final_path": "/custom-order",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/768_custom_order.png"
+    },
+    {
+      "width": 1280,
+      "path": "/",
+      "final_path": "/",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/1280_.png"
+    },
+    {
+      "width": 1280,
+      "path": "/products",
+      "final_path": "/products",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/1280_products.png"
+    },
+    {
+      "width": 1280,
+      "path": "/product?slug=lumora-sample-wall-art",
+      "final_path": "/product",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/1280_product_slug_lumora_sample_wall_art.png"
+    },
+    {
+      "width": 1280,
+      "path": "/cart",
+      "final_path": "/cart",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/1280_cart.png"
+    },
+    {
+      "width": 1280,
+      "path": "/checkout",
+      "final_path": "/checkout",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/1280_checkout.png"
+    },
+    {
+      "width": 1280,
+      "path": "/account",
+      "final_path": "/account",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/1280_account.png"
+    },
+    {
+      "width": 1280,
+      "path": "/login",
+      "final_path": "/",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/1280_login.png"
+    },
+    {
+      "width": 1280,
+      "path": "/register",
+      "final_path": "/",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/1280_register.png"
+    },
+    {
+      "width": 1280,
+      "path": "/about",
+      "final_path": "/about",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/1280_about.png"
+    },
+    {
+      "width": 1280,
+      "path": "/faq",
+      "final_path": "/faq",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/1280_faq.png"
+    },
+    {
+      "width": 1280,
+      "path": "/custom-order",
+      "final_path": "/custom-order",
+      "overflow": 0,
+      "clipped": [],
+      "small_targets": [],
+      "small_count": 0,
+      "screenshot": "shots/1280_custom_order.png"
+    }
+  ],
+  "a11y": [
+    {
+      "path": "/",
+      "final_path": "/",
+      "lang": "en",
+      "h1": 1,
+      "unlabeled": [
+        "input#headerSearchInput[name=search].form-control.text-white (placeholder only: \"Search catalog...\")"
+      ],
+      "nameless": [],
+      "no_alt": [],
+      "positive_tabindex": [],
+      "no_visible_focus": [
+        "a.btn.btn-apex-primary",
+        "a.btn.btn-apex-outline"
+      ],
+      "low_contrast": [
+        "p.small.text-muted \"Premium high-gloss optical acr\" 1.28:1 (rgba(33, 37, 41, 0.75) on rgb(11,11,12))"
+      ],
+      "low_contrast_count": 1
+    },
+    {
+      "path": "/products",
+      "final_path": "/products",
+      "lang": "en",
+      "h1": 1,
+      "unlabeled": [
+        "input#headerSearchInput[name=search].form-control.text-white (placeholder only: \"Search catalog...\")"
+      ],
+      "nameless": [],
+      "no_alt": [],
+      "positive_tabindex": [],
+      "no_visible_focus": [
+        "a.btn.btn-gold"
+      ],
+      "low_contrast": [
+        "p.small.text-muted \"Premium high-gloss optical acr\" 1.28:1 (rgba(33, 37, 41, 0.75) on rgb(11,11,12))"
+      ],
+      "low_contrast_count": 1
+    },
+    {
+      "path": "/product?slug=lumora-sample-wall-art",
+      "final_path": "/product",
+      "lang": "en",
+      "h1": 1,
+      "unlabeled": [
+        "input#headerSearchInput[name=search].form-control.text-white (placeholder only: \"Search catalog...\")"
+      ],
+      "nameless": [],
+      "no_alt": [],
+      "positive_tabindex": [],
+      "no_visible_focus": [
+        "button.btn.btn-gold"
+      ],
+      "low_contrast": [
+        "p.text-muted.small \"Sample product for local verif\" 1.22:1 (rgba(33, 37, 41, 0.75) on rgb(17,17,17))",
+        "p.small.text-muted \"Premium high-gloss optical acr\" 1.28:1 (rgba(33, 37, 41, 0.75) on rgb(11,11,12))"
+      ],
+      "low_contrast_count": 2
+    },
+    {
+      "path": "/cart",
+      "final_path": "/cart",
+      "lang": "en",
+      "h1": 0,
+      "unlabeled": [],
+      "nameless": [],
+      "no_alt": [],
+      "positive_tabindex": [],
+      "no_visible_focus": [
+        "a.btn.btn-gold"
+      ],
+      "low_contrast": [],
+      "low_contrast_count": 0
+    },
+    {
+      "path": "/checkout",
+      "final_path": "/checkout",
+      "lang": "en",
+      "h1": 0,
+      "unlabeled": [
+        "input[name=shipping_name].form-control (placeholder only: \"E.g., Ahmed Ali\")",
+        "input[name=shipping_address].form-control (placeholder only: \"Street Name, Building No, Apartment No.\")"
+      ],
+      "nameless": [],
+      "no_alt": [],
+      "positive_tabindex": [],
+      "no_visible_focus": [
+        "button#submitBtn.btn.btn-gold"
+      ],
+      "low_contrast": [
+        "small.text-muted \"Qty: 1 × 500.00 EGP\" 1.28:1 (rgba(33, 37, 41, 0.75) on rgb(11,11,12))",
+        "span.text-muted.small \"Subtotal:\" 1.28:1 (rgba(33, 37, 41, 0.75) on rgb(11,11,12))"
+      ],
+      "low_contrast_count": 2
+    },
+    {
+      "path": "/account",
+      "final_path": "/account",
+      "lang": "en",
+      "h1": 0,
+      "unlabeled": [],
+      "nameless": [],
+      "no_alt": [],
+      "positive_tabindex": [],
+      "no_visible_focus": [],
+      "low_contrast": [
+        "div.small.text-muted \"Placed on: Dec 11, 2026\" 1.28:1 (rgba(33, 37, 41, 0.75) on rgb(11,11,12))",
+        "small.text-muted \"Quantity: 1 × 500.00 EGP\" 1.28:1 (rgba(33, 37, 41, 0.75) on rgb(11,11,12))",
+        "p.small.text-muted \"Premium high-gloss optical acr\" 1.28:1 (rgba(33, 37, 41, 0.75) on rgb(11,11,12))"
+      ],
+      "low_contrast_count": 3
+    },
+    {
+      "path": "/login",
+      "final_path": "/",
+      "lang": "en",
+      "h1": 1,
+      "unlabeled": [
+        "input#headerSearchInput[name=search].form-control.text-white (placeholder only: \"Search catalog...\")"
+      ],
+      "nameless": [],
+      "no_alt": [],
+      "positive_tabindex": [],
+      "no_visible_focus": [
+        "a.btn.btn-apex-primary",
+        "a.btn.btn-apex-outline"
+      ],
+      "low_contrast": [
+        "p.small.text-muted \"Premium high-gloss optical acr\" 1.28:1 (rgba(33, 37, 41, 0.75) on rgb(11,11,12))"
+      ],
+      "low_contrast_count": 1
+    },
+    {
+      "path": "/register",
+      "final_path": "/",
+      "lang": "en",
+      "h1": 1,
+      "unlabeled": [
+        "input#headerSearchInput[name=search].form-control.text-white (placeholder only: \"Search catalog...\")"
+      ],
+      "nameless": [],
+      "no_alt": [],
+      "positive_tabindex": [],
+      "no_visible_focus": [
+        "a.btn.btn-apex-primary",
+        "a.btn.btn-apex-outline"
+      ],
+      "low_contrast": [
+        "p.small.text-muted \"Premium high-gloss optical acr\" 1.28:1 (rgba(33, 37, 41, 0.75) on rgb(11,11,12))"
+      ],
+      "low_contrast_count": 1
+    },
+    {
+      "path": "/about",
+      "final_path": "/about",
+      "lang": "en",
+      "h1": 1,
+      "unlabeled": [],
+      "nameless": [],
+      "no_alt": [],
+      "positive_tabindex": [],
+      "no_visible_focus": [],
+      "low_contrast": [],
+      "low_contrast_count": 0
+    },
+    {
+      "path": "/faq",
+      "final_path": "/faq",
+      "lang": "en",
+      "h1": 1,
+      "unlabeled": [],
+      "nameless": [],
+      "no_alt": [],
+      "positive_tabindex": [],
+      "no_visible_focus": [],
+      "low_contrast": [],
+      "low_contrast_count": 0
+    },
+    {
+      "path": "/custom-order",
+      "final_path": "/custom-order",
+      "lang": "en",
+      "h1": 0,
+      "unlabeled": [
+        "input[name=brand].form-control (placeholder only: \"E.g., Porsche, Gaming Setup, Abstract Geometry\")",
+        "input[name=model].form-control (placeholder only: \"E.g., 911 GT3 RS 2026 or Cyberpunk Neon Panel\")",
+        "input[name=custom_text].form-control (placeholder only: \"E.g., Engrave text: 'MY GT3'\")",
+        "input[name=reference_photo].form-control"
+      ],
+      "nameless": [],
+      "no_alt": [],
+      "positive_tabindex": [],
+      "no_visible_focus": [
+        "button#submitBtn.btn.btn-gold"
+      ],
+      "low_contrast": [],
+      "low_contrast_count": 0
+    }
+  ],
+  "keyboard": [
+    {
+      "step": "Register using the keyboard",
+      "ok": true,
+      "note": "6 Tab presses; landed on /"
+    },
+    {
+      "step": "Open a product from the catalog",
+      "ok": true,
+      "note": "9 Tab presses to the first product link"
+    },
+    {
+      "step": "Add the product to the cart",
+      "ok": true,
+      "note": "8 Tab presses; now on /cart"
+    },
+    {
+      "step": "Go from the cart to checkout",
+      "ok": true,
+      "note": "6 Tab presses"
+    },
+    {
+      "step": "Complete checkout using the keyboard",
+      "ok": true,
+      "note": "8 Tab presses; order confirmation reached"
+    }
+  ],
+  "server_restarts": 2
+}
